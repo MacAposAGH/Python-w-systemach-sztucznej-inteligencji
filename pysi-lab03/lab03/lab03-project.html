@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl" xml:lang="pl"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>lab03 · projekt</title>
+<style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+width: 0.8em;
+margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
+}
+</style>
+
+
+<link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&amp;family=Source+Code+Pro&amp;display=swap">
+
+  
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var head = document.getElementsByTagName("head")[0];
+      var link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = "https://cdn.jsdelivr.net/npm/katex@0.13.11/dist/katex.min.css";
+      head.appendChild(link);
+      
+      function renderMathElements() {
+        var mathElements = document.getElementsByClassName("math");
+        var macros = [];
+        for (var i = 0; i < mathElements.length; i++) {
+          var texText = mathElements[i].firstChild;
+          if (mathElements[i].tagName == "SPAN") {
+            if (window.katex) {
+              window.katex.render(texText.data, mathElements[i], {
+                displayMode: mathElements[i].classList.contains('display'),
+                throwOnError: false,
+                macros: macros,
+                fleqn: false
+              });
+            } else {
+              console.error("KaTeX has not been loaded correctly, as not found globally.");
+            }
+          }
+        }
+      }
+
+      var script = document.createElement("script");
+      script.src = "https://cdn.jsdelivr.net/npm/katex@0.13.11/dist/katex.min.js";
+      script.onload = renderMathElements;
+      
+      // Check for RequireJS and AMD detection as it conflicts with KaTeX loading.
+      if (typeof require === 'function' && typeof define === 'function' && define.amd) {
+        // Disable require.js AMD detection temporarily, as it conflicts with KaTeX loading using CommonJS
+        var disableAmdScript = document.createElement("script");
+        disableAmdScript.textContent = 'window._amd_backup = window.define.amd; window.define.amd = false;';
+        head.appendChild(disableAmdScript);
+        
+        // overwrite onload to restore Require.js AMD detection
+        script.onload = function() {
+          // Restore Require.js AMD detection
+          window.define.amd = window._amd_backup;
+          delete window._amd_backup;
+          renderMathElements();
+        };
+      }
+
+      head.appendChild(script);
+    });
+  </script>
+  
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link href="data:text/css,%0Ahtml%20%7B%0Ascroll%2Dbehavior%3A%20smooth%3B%0Ascroll%2Dpadding%2Dtop%3A%205rem%3B%0A%7D%0Abody%20%7B%0Amax%2Dwidth%3A%2054rem%3B%0Amargin%3A%200%200%200%20225px%3B%0Apadding%3A%205%2E5rem%201%2E75rem%200%3B%0Acolor%3A%20%23242426%3B%0Afont%3A%201%2E0625rem%2F1%2E7%20%22Open%20Sans%22%2C%20%22Segoe%20UI%22%2C%20Roboto%2C%20%22Helvetica%20Neue%22%2C%20Arial%2C%20sans%2Dserif%3B%0A%7D%0Aa%20%7B%0Acolor%3A%20%233a78b1%3B%0A%7D%0Aa%3Ahover%20%7B%0Acolor%3A%20%232e6090%3B%0A%7D%0Ah1%2C%0Ah2%20%7B%0Afont%2Dweight%3A%20400%3B%0Aline%2Dheight%3A%201%2E2%3B%0A%7D%0Ah1%20%7B%0Afont%2Dsize%3A%202%2E25rem%3B%0Amargin%3A%200%200%201rem%3B%0A%7D%0Ah2%20%7B%0Afont%2Dsize%3A%201%2E75rem%3B%0Amargin%3A%202%2E5rem%200%201rem%3B%0Apadding%2Dbottom%3A%200%2E5rem%3B%0Aborder%2Dbottom%3A%201px%20solid%20%23dee2e6%3B%0A%7D%0A%0Abody%3Anot%28%3Ahas%28%2Enutshell%29%29%20%23title%2Dblock%2Dheader%20%7B%0Amargin%2Dbottom%3A%201%2E5rem%3B%0Apadding%2Dbottom%3A%200%2E75rem%3B%0Aborder%2Dbottom%3A%201px%20solid%20%23dee2e6%3B%0A%7D%0A%0A%2Esite%2Dnavbar%20%7B%0Aposition%3A%20fixed%3B%0Az%2Dindex%3A%2010%3B%0Atop%3A%200%3B%0Aleft%3A%200%3B%0Aright%3A%200%3B%0Adisplay%3A%20flex%3B%0Aalign%2Ditems%3A%20center%3B%0Ajustify%2Dcontent%3A%20space%2Dbetween%3B%0Agap%3A%201rem%3B%0Aheight%3A%203%2E75rem%3B%0Apadding%3A%200%201%2E75rem%3B%0Abackground%3A%20%23fff%3B%0Aborder%2Dbottom%3A%201px%20solid%20%23d1dbe5%3B%0A%7D%0A%2Esite%2Dbrand%20%7B%0Acolor%3A%20%23242426%3B%0Afont%2Dsize%3A%201%2E3rem%3B%0Afont%2Dweight%3A%20600%3B%0Atext%2Ddecoration%3A%20none%3B%0A%7D%0A%2Esite%2Dnavbar%20nav%20%7B%0Adisplay%3A%20flex%3B%0Aalign%2Ditems%3A%20baseline%3B%0Agap%3A%201rem%3B%0Afont%2Dsize%3A%200%2E95rem%3B%0A%7D%0A%2Esite%2Dnav%2Dlabel%20%7B%0Acolor%3A%20%23707073%3B%0A%7D%0A%2Esite%2Dnavbar%20nav%20a%20%7B%0Acolor%3A%20%233a78b1%3B%0Atext%2Ddecoration%3A%20none%3B%0A%7D%0A%2Esite%2Dnavbar%20nav%20a%3Ahover%20%7B%0Atext%2Ddecoration%3A%20underline%3B%0A%7D%0A%0A%23TOC%20%7B%0Aposition%3A%20fixed%3B%0Atop%3A%203%2E75rem%3B%0Aleft%3A%200%3B%0Abottom%3A%200%3B%0Abox%2Dsizing%3A%20border%2Dbox%3B%0Awidth%3A%20225px%3B%0Apadding%3A%201%2E5rem%200%2E75rem%3B%0Aborder%2Dright%3A%201px%20solid%20%23dee2e6%3B%0Afont%2Dsize%3A%200%2E95rem%3B%0Aline%2Dheight%3A%201%2E3%3B%0A%7D%0A%23toc%2Dtitle%20%7B%0Amargin%3A%200%200%200%2E75rem%3B%0Apadding%3A%200%200%2E5rem%3B%0Aborder%3A%20none%3B%0Afont%2Dsize%3A%201%2E05rem%3B%0Afont%2Dweight%3A%20400%3B%0A%7D%0A%23TOC%20ul%20%7B%0Alist%2Dstyle%3A%20none%3B%0Amargin%3A%200%3B%0Apadding%3A%200%3B%0A%7D%0A%23TOC%20a%20%7B%0Adisplay%3A%20block%3B%0Amargin%2Dbottom%3A%200%2E2rem%3B%0Apadding%3A%200%2E3rem%200%2E5rem%3B%0Aborder%2Dradius%3A%200%2E35rem%3B%0Acolor%3A%20%23595959%3B%0Atext%2Ddecoration%3A%20none%3B%0A%7D%0A%23TOC%20a%3Ahover%2C%0A%23TOC%20a%2Eactive%20%7B%0Acolor%3A%20%233a78b1%3B%0A%7D%0A%23TOC%20a%2Eactive%20%7B%0Abackground%3A%20%23ebf1f7%3B%0A%7D%0A%0Acode%2C%0Apre%20%7B%0Afont%2Dfamily%3A%20%22Source%20Code%20Pro%22%2C%20Menlo%2C%20Consolas%2C%20monospace%3B%0Afont%2Dsize%3A%200%2E875rem%3B%0A%7D%0A%3Anot%28pre%29%20%3E%20code%20%7B%0Acolor%3A%20%237d12ba%3B%0Abackground%3A%20%23f8f9fa%3B%0Aborder%2Dradius%3A%200%2E25rem%3B%0Apadding%3A%200%2E125rem%200%2E25rem%3B%0A%7D%0Adiv%2EsourceCode%20%7B%0Aposition%3A%20relative%3B%0Amargin%3A%201%2E5rem%200%202rem%3B%0Aborder%2Dradius%3A%200%2E25rem%3B%0Abackground%3A%20%23fcfcfd%3B%0Abox%2Dshadow%3A%200%200%202px%20rgba%285%2C%2010%2C%2015%2C%200%2E14%29%2C%200%202px%204px%20rgba%2829%2C%2031%2C%2033%2C%200%2E16%29%3B%0A%7D%0Adiv%2EsourceCode%20pre%20%7B%0Amargin%3A%200%3B%0Apadding%3A%200%2E75rem%202%2E75rem%200%2E75rem%201rem%3B%0Aoverflow%2Dx%3A%20auto%3B%0Aline%2Dheight%3A%201%2E5%3B%0A%7D%0A%0A%2Ecell%2Doutput%2Dstdout%20pre%20%7B%0Amargin%3A%20%2D1%2E25rem%200%201%2E75rem%3B%0Apadding%3A%200%2E4rem%201rem%3B%0Aborder%2Dleft%3A%203px%20solid%20%23dee2e6%3B%0Aline%2Dheight%3A%201%2E5%3B%0Aoverflow%2Dx%3A%20auto%3B%0A%7D%0A%2Ecell%2Doutput%2Ddisplay%20img%20%7B%0Adisplay%3A%20block%3B%0Amargin%3A%200%2E5rem%20auto%201%2E25rem%3B%0A%7D%0A%0Atable%20%7B%0Aborder%2Dcollapse%3A%20collapse%3B%0Amargin%3A%201rem%200%201%2E5rem%3B%0A%7D%0Ath%2C%0Atd%20%7B%0Apadding%3A%200%2E3rem%202rem%200%2E3rem%200%3B%0Aborder%2Dbottom%3A%201px%20solid%20%23eef0f2%3B%0Atext%2Dalign%3A%20left%3B%0Avertical%2Dalign%3A%20baseline%3B%0A%7D%0Athead%20th%20%7B%0Aborder%2Dbottom%2Dcolor%3A%20%23c9ced4%3B%0Afont%2Dweight%3A%20600%3B%0A%7D%0A%0A%2Ekw%2C%20%2Ecf%2C%20%2Eat%2C%20%2Edt%2C%20%2Ebu%2C%20%2Eex%2C%20%2Epp%20%7B%20color%3A%20%23d73a49%3B%20%7D%0A%2Efu%20%7B%20color%3A%20%236f42c1%3B%20%7D%0A%2Est%2C%20%2Ess%2C%20%2Evs%2C%20%2Ech%2C%20%2Eim%20%7B%20color%3A%20%23032f62%3B%20%7D%0A%2Edv%2C%20%2Efl%2C%20%2Ebn%2C%20%2Ecn%2C%20%2Esc%20%7B%20color%3A%20%23005cc5%3B%20%7D%0A%2Eco%2C%20%2Edo%2C%20%2Ean%2C%20%2Ecv%2C%20%2Ein%2C%20%2Ere%20%7B%20color%3A%20%236a737d%3B%20%7D%0A%2Eva%20%7B%20color%3A%20%23e36209%3B%20%7D%0A%2Eop%20%7B%20color%3A%20%2324292e%3B%20%7D%0A%2Ecopy%2Dbutton%20%7B%0Aposition%3A%20absolute%3B%0Atop%3A%200%2E45rem%3B%0Aright%3A%200%2E5rem%3B%0Adisplay%3A%20flex%3B%0Apadding%3A%200%2E2rem%3B%0Aborder%3A%20none%3B%0Abackground%3A%20none%3B%0Acolor%3A%20%238a8a8d%3B%0Acursor%3A%20pointer%3B%0A%7D%0A%2Ecopy%2Dbutton%3Ahover%20%7B%0Acolor%3A%20%233a78b1%3B%0A%7D%0A%0A%2Ecustom%2Dcard%2Dgrid%20%7B%0Adisplay%3A%20grid%3B%0Agrid%2Dtemplate%2Dcolumns%3A%20repeat%282%2C%201fr%29%3B%0Agap%3A%201%2E5rem%3B%0Amargin%3A%202%2E5rem%200%3B%0A%7D%0A%2Ecustom%2Dcard%20%7B%0Apadding%3A%201%2E25rem%3B%0Aborder%3A%201px%20solid%20%233a78b1%3B%0Aborder%2Dradius%3A%2012px%3B%0Abox%2Dshadow%3A%200%204px%2020px%20rgba%2887%2C%2089%2C%2089%2C%200%2E08%29%3B%0Atransition%3A%20transform%200%2E3s%20ease%2C%20box%2Dshadow%200%2E3s%20ease%3B%0A%7D%0A%2Ecustom%2Dcard%3Ahover%20%7B%0Atransform%3A%20translateY%28%2D4px%29%3B%0Abox%2Dshadow%3A%200%208px%2030px%20rgba%2887%2C%2089%2C%2089%2C%200%2E12%29%3B%0A%7D%0A%2Ecustom%2Dcard%20p%20%7B%0Amargin%3A%200%200%200%2E5rem%3B%0Acolor%3A%20%23707073%3B%0Afont%2Dsize%3A%200%2E95rem%3B%0Aline%2Dheight%3A%201%2E6%3B%0A%7D%0A%2Ecustom%2Dcard%2Dicon%20%7B%0Adisplay%3A%20flex%3B%0Aalign%2Ditems%3A%20center%3B%0Ajustify%2Dcontent%3A%20center%3B%0Awidth%3A%2045px%3B%0Aheight%3A%2045px%3B%0Amargin%2Dbottom%3A%201rem%3B%0Aborder%2Dradius%3A%2012px%3B%0Abackground%3A%20%233a78b1%3B%0A%7D%0A%2Ecustom%2Dcard%2Dtitle%20%7B%0Acolor%3A%20%23242426%3B%0Afont%2Dsize%3A%201%2E2rem%3B%0Afont%2Dweight%3A%20600%3B%0A%7D%0A%0Ablockquote%20%7B%0Amargin%3A%201%2E5rem%200%3B%0Aborder%3A%201px%20solid%20%23dee2e6%3B%0Aborder%2Dleft%3A%205px%20solid%20%233a78b1%3B%0Aborder%2Dradius%3A%200%2E25rem%3B%0Afont%2Dsize%3A%200%2E9rem%3B%0A%7D%0Ablockquote%20p%20%7B%0Amargin%3A%200%3B%0Apadding%3A%200%2E5rem%200%2E6rem%3B%0A%7D%0Ablockquote%20p%3Afirst%2Dchild%20%7B%0Adisplay%3A%20flex%3B%0Aalign%2Ditems%3A%20center%3B%0Agap%3A%200%2E35rem%3B%0Apadding%3A%200%2E25rem%200%2E6rem%3B%0Abackground%3A%20%23ebf1f7%3B%0A%7D%0Ablockquote%20p%3Afirst%2Dchild%3A%3Abefore%20%7B%0Acontent%3A%20url%28%27data%3Aimage%2Fsvg%2Bxml%2C%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww%2Ew3%2Eorg%2F2000%2Fsvg%22%20width%3D%2215%22%20height%3D%2215%22%20fill%3D%22%2523346c9f%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M8%2015A7%207%200%201%201%208%201a7%207%200%200%201%200%2014zm0%201A8%208%200%201%200%208%200a8%208%200%200%200%200%2016z%22%2F%3E%3Cpath%20d%3D%22m8%2E93%206%2E588%2D2%2E29%2E287%2D%2E082%2E38%2E45%2E083c%2E294%2E07%2E352%2E176%2E288%2E469l%2D%2E738%203%2E468c%2D%2E194%2E897%2E105%201%2E319%2E808%201%2E319%2E545%200%201%2E178%2D%2E252%201%2E465%2D%2E598l%2E088%2D%2E416c%2D%2E2%2E176%2D%2E492%2E246%2D%2E686%2E246%2D%2E275%200%2D%2E375%2D%2E193%2D%2E304%2D%2E533L8%2E93%206%2E588zM9%204%2E5a1%201%200%201%201%2D2%200%201%201%200%200%201%202%200z%22%2F%3E%3C%2Fsvg%3E%27%29%3B%0Aheight%3A%2015px%3B%0Aline%2Dheight%3A%200%3B%0A%7D%0Adt%20%7B%0Amargin%2Dtop%3A%201rem%3B%0A%7D%0Add%20%7B%0Amargin%3A%200%3B%0A%7D%0A%0A%2Esite%2Dfooter%20%7B%0Amargin%2Dtop%3A%203rem%3B%0Apadding%3A%201rem%200%3B%0Aborder%2Dtop%3A%201px%20solid%20%23dee2e6%3B%0Acolor%3A%20%23757575%3B%0Afont%2Dsize%3A%200%2E85rem%3B%0Atext%2Dalign%3A%20center%3B%0A%7D%0A%0A%40media%20%28max%2Dwidth%3A%2062rem%29%20%7B%0Abody%20%7B%0Amargin%2Dleft%3A%20auto%3B%0Amargin%2Dright%3A%20auto%3B%0Apadding%2Dleft%3A%201%2E25rem%3B%0Apadding%2Dright%3A%201%2E25rem%3B%0A%7D%0A%23TOC%2C%0A%2Esite%2Dnav%2Dlabel%2C%0A%2Esite%2Dedition%20%7B%0Adisplay%3A%20none%3B%0A%7D%0A%2Esite%2Dnavbar%20nav%20a%20%7B%0Awhite%2Dspace%3A%20nowrap%3B%0A%7D%0A%2Ecustom%2Dcard%2Dgrid%20%7B%0Agrid%2Dtemplate%2Dcolumns%3A%201fr%3B%0A%7D%0A%7D%0A%0A%40media%20%28max%2Dwidth%3A%2040rem%29%20%7B%0A%2Esite%2Dnavbar%20%7B%0Apadding%3A%200%201%2E25rem%3B%0A%7D%0A%2Esite%2Dnavbar%20nav%20%7B%0Adisplay%3A%20none%3B%0A%7D%0A%2Esite%2Dbrand%20%7B%0Afont%2Dsize%3A%201%2E05rem%3B%0Aline%2Dheight%3A%201%2E25%3B%0A%7D%0A%7D%0A%0A%2Epanel%2Dtabset%20%3E%20ul%20%7B%0Adisplay%3A%20flex%3B%0Agap%3A%200%2E25rem%3B%0Amargin%3A%201%2E5rem%200%200%3B%0Apadding%3A%200%3B%0Alist%2Dstyle%3A%20none%3B%0Aborder%2Dbottom%3A%201px%20solid%20%23dee2e6%3B%0A%7D%0A%2Epanel%2Dtabset%20%3E%20ul%20%3E%20li%20%3E%20a%20%7B%0Adisplay%3A%20block%3B%0Apadding%3A%200%2E35rem%200%2E9rem%3B%0Aborder%3A%201px%20solid%20transparent%3B%0Aborder%2Dbottom%3A%20none%3B%0Aborder%2Dradius%3A%200%2E25rem%200%2E25rem%200%200%3B%0Acolor%3A%20%23595959%3B%0Afont%2Dsize%3A%200%2E95rem%3B%0Atext%2Ddecoration%3A%20none%3B%0A%7D%0A%2Epanel%2Dtabset%20%3E%20ul%20%3E%20li%20%3E%20a%2Eactive%20%7B%0Aborder%2Dcolor%3A%20%23dee2e6%3B%0Abackground%3A%20%23ebf1f7%3B%0Acolor%3A%20%23242426%3B%0A%7D%0A%2Epanel%2Dtabset%20%3E%20%2Etab%2Dcontent%20%3E%20div%20%7B%0Adisplay%3A%20none%3B%0A%7D%0A%2Epanel%2Dtabset%20%3E%20%2Etab%2Dcontent%20%3E%20div%2Eactive%20%7B%0Adisplay%3A%20block%3B%0A%7D%0A%0A%2Einterpretacja%2C%0A%2Epulapka%2C%0A%2Ewskazowka%2C%0A%2Eprowadzacy%2C%0A%2Euwaga%2C%0A%2Ewyjasnienie%20%7B%0Amargin%3A%201%2E5rem%200%3B%0Apadding%3A%200%2E6rem%200%2E9rem%3B%0Aborder%3A%201px%20solid%20%23dee2e6%3B%0Aborder%2Dleft%2Dwidth%3A%205px%3B%0Aborder%2Dradius%3A%200%2E25rem%3B%0Afont%2Dsize%3A%200%2E95rem%3B%0A%7D%0A%2Einterpretacja%3A%3Abefore%2C%0A%2Epulapka%3A%3Abefore%2C%0A%2Ewskazowka%3A%3Abefore%2C%0A%2Eprowadzacy%3A%3Abefore%2C%0A%2Euwaga%3A%3Abefore%2C%0A%2Ewyjasnienie%20%3E%20summary%20%7B%0Adisplay%3A%20block%3B%0Amargin%2Dbottom%3A%200%2E35rem%3B%0Afont%2Dweight%3A%20600%3B%0Afont%2Dsize%3A%200%2E85rem%3B%0Aletter%2Dspacing%3A%200%2E02em%3B%0Atext%2Dtransform%3A%20uppercase%3B%0A%7D%0A%2Einterpretacja%20%7B%20border%2Dleft%2Dcolor%3A%20%233a78b1%3B%20background%3A%20%23f6f9fc%3B%20%7D%0A%2Einterpretacja%3A%3Abefore%20%7B%20content%3A%20%22Interpretacja%22%3B%20color%3A%20%232e6090%3B%20%7D%0A%2Epulapka%20%7B%20border%2Dleft%2Dcolor%3A%20%23d9534f%3B%20background%3A%20%23fdf7f7%3B%20%7D%0A%2Epulapka%3A%3Abefore%20%7B%20content%3A%20%22Pu%C5%82apka%22%3B%20color%3A%20%23b03a37%3B%20%7D%0A%2Ewskazowka%20%7B%20border%2Dleft%2Dcolor%3A%20%235a9c4c%3B%20background%3A%20%23f6faf5%3B%20%7D%0A%2Ewskazowka%3A%3Abefore%20%7B%20content%3A%20%22Wskaz%C3%B3wka%22%3B%20color%3A%20%233f7a33%3B%20%7D%0A%2Eprowadzacy%20%7B%20border%2Dleft%2Dcolor%3A%20%23e0a800%3B%20background%3A%20%23fffaeb%3B%20%7D%0A%2Eprowadzacy%3A%3Abefore%20%7B%20content%3A%20%22Dla%20prowadz%C4%85cego%22%3B%20color%3A%20%238a6d00%3B%20%7D%0A%0A%2Euwaga%20%7B%20border%2Dleft%2Dcolor%3A%20%237a4fb5%3B%20background%3A%20%23f9f6fd%3B%20%7D%0A%2Euwaga%3A%3Abefore%20%7B%20content%3A%20%22Uwaga%22%3B%20color%3A%20%235e3a92%3B%20%7D%0A%2Ewyjasnienie%20%7B%20border%2Dleft%2Dcolor%3A%20%238a8a8d%3B%20background%3A%20%23f8f9fa%3B%20%7D%0A%2Ewyjasnienie%20%3E%20summary%20%7B%20cursor%3A%20pointer%3B%20color%3A%20%23595959%3B%20%7D%0A%2Einterpretacja%20p%3Alast%2Dchild%2C%0A%2Epulapka%20p%3Alast%2Dchild%2C%0A%2Ewskazowka%20p%3Alast%2Dchild%2C%0A%2Eprowadzacy%20p%3Alast%2Dchild%2C%0A%2Euwaga%20p%3Alast%2Dchild%2C%0A%2Ewyjasnienie%20p%3Alast%2Dchild%20%7B%0Amargin%2Dbottom%3A%200%3B%0A%7D%0A%2Eopt%20%7B%0Acolor%3A%20%238a6d00%3B%0Afont%2Dsize%3A%200%2E85em%3B%0Avertical%2Dalign%3A%20super%3B%0A%7D%0Aimg%20%7B%0Amax%2Dwidth%3A%20100%25%3B%0A%7D%0A%0Abody%3Ahas%28%2Enutshell%29%20%7B%0Amax%2Dwidth%3A%2084rem%3B%0Amargin%3A%200%20auto%3B%0A%7D%0A%2Enutshell%20%3E%20p%20%7B%0Amax%2Dwidth%3A%2054rem%3B%0A%7D%0A%2Ens%2Da%20%7B%20%2D%2Dns%2Dcolour%3A%20%233a78b1%3B%20%7D%0A%2Ens%2Db%20%7B%20%2D%2Dns%2Dcolour%3A%20%235a9c4c%3B%20%7D%0A%2Ens%2Dc%20%7B%20%2D%2Dns%2Dcolour%3A%20%236f42c1%3B%20%7D%0A%2Ens%2Dd%20%7B%20%2D%2Dns%2Dcolour%3A%20%23c77700%3B%20%7D%0A%2Ens%2De%20%7B%20%2D%2Dns%2Dcolour%3A%20%231f8a8a%3B%20%7D%0A%2Ens%2Df%20%7B%20%2D%2Dns%2Dcolour%3A%20%23a8456b%3B%20%7D%0A%2Ens%2Dgroup%20h2%20%7B%0Acolor%3A%20var%28%2D%2Dns%2Dcolour%29%3B%0Aborder%2Dbottom%2Dcolor%3A%20var%28%2D%2Dns%2Dcolour%29%3B%0A%7D%0A%0A%2Ens%2Dgrid%20%7B%0Adisplay%3A%20grid%3B%0Agrid%2Dtemplate%2Dcolumns%3A%20repeat%28auto%2Dfill%2C%20minmax%2825rem%2C%201fr%29%29%3B%0Agap%3A%201rem%3B%0A%7D%0A%2Ens%2Dcard%20%7B%0Apadding%3A%200%2E6rem%200%2E85rem%200%2E4rem%3B%0Aborder%3A%201px%20solid%20%23dee2e6%3B%0Aborder%2Dtop%3A%205px%20solid%20var%28%2D%2Dns%2Dcolour%29%3B%0Aborder%2Dradius%3A%200%2E35rem%3B%0Afont%2Dsize%3A%200%2E875rem%3B%0Aline%2Dheight%3A%201%2E45%3B%0Abreak%2Dinside%3A%20avoid%3B%0A%7D%0A%2Ens%2Dcard%20h3%20%7B%0Aposition%3A%20relative%3B%0Amargin%3A%200%200%200%2E35rem%3B%0Apadding%2Dright%3A%202%2E6rem%3B%0Afont%2Dsize%3A%200%2E98rem%3B%0Afont%2Dweight%3A%20600%3B%0Aline%2Dheight%3A%201%2E3%3B%0A%7D%0A%2Ens%2Dref%20%7B%0Aposition%3A%20absolute%3B%0Atop%3A%200%2E1rem%3B%0Aright%3A%200%3B%0Afont%2Dsize%3A%200%2E8rem%3B%0Afont%2Dweight%3A%20400%3B%0Atext%2Ddecoration%3A%20none%3B%0A%7D%0A%2Ens%2Dcard%20img%20%7B%0Adisplay%3A%20block%3B%0Awidth%3A%20100%25%3B%0Aheight%3A%20auto%3B%0Amargin%3A%200%2E2rem%200%200%2E3rem%3B%0A%7D%0A%2Ens%2Dcard%20p%20%7B%0Amargin%3A%200%2E35rem%200%3B%0A%7D%0A%2Ens%2Dcard%20div%2EsourceCode%20%7B%0Amargin%3A%200%2E4rem%200%3B%0Abox%2Dshadow%3A%20none%3B%0Aborder%3A%201px%20solid%20%23e5e8eb%3B%0A%7D%0A%2Ens%2Dcard%20div%2EsourceCode%20pre%20%7B%0Apadding%3A%200%2E3rem%200%2E55rem%3B%0Awhite%2Dspace%3A%20pre%2Dwrap%3B%0Afont%2Dsize%3A%200%2E78rem%3B%0Aline%2Dheight%3A%201%2E4%3B%0A%7D%0A%2Ens%2Dcard%20%2Ekatex%2Ddisplay%20%7B%0Amargin%3A%200%2E4rem%200%3B%0Aoverflow%2Dx%3A%20auto%3B%0Afont%2Dsize%3A%200%2E9em%3B%0A%7D%0A%0A%2Ens%2Dcard%20%2Ecopy%2Dbutton%20%7B%0Adisplay%3A%20none%3B%0A%7D%0A%2Ens%2Dcard%20table%20%7B%0Aborder%2Dcollapse%3A%20collapse%3B%0Afont%2Dsize%3A%200%2E8rem%3B%0A%7D%0A%2Ens%2Dcard%20th%2C%0A%2Ens%2Dcard%20td%20%7B%0Apadding%3A%200%2E15rem%200%2E5rem%200%2E15rem%200%3B%0Aborder%2Dbottom%3A%201px%20solid%20%23eef0f2%3B%0Atext%2Dalign%3A%20left%3B%0A%7D%0A%2Ens%2Dwarn%20%7B%0Acolor%3A%20%23b03a37%3B%0Afont%2Dweight%3A%20600%3B%0A%7D%0A%40media%20print%20%7B%0A%40page%20%7B%0Asize%3A%20A4%20landscape%3B%0Amargin%3A%207mm%3B%0A%7D%0Abody%3Ahas%28%2Enutshell%29%20%7B%0Amax%2Dwidth%3A%20none%3B%0Apadding%3A%200%3B%0Afont%2Dsize%3A%208pt%3B%0Aprint%2Dcolor%2Dadjust%3A%20exact%3B%0A%2Dwebkit%2Dprint%2Dcolor%2Dadjust%3A%20exact%3B%0A%7D%0Abody%3Ahas%28%2Enutshell%29%20%2Esite%2Dnavbar%2C%0Abody%3Ahas%28%2Enutshell%29%20%2Esite%2Dfooter%2C%0A%2Ecopy%2Dbutton%20%7B%0Adisplay%3A%20none%3B%0A%7D%0Abody%3Ahas%28%2Enutshell%29%20h1%20%7B%0Adisplay%3A%20inline%3B%0Amargin%2Dright%3A%201rem%3B%0Afont%2Dsize%3A%2015pt%3B%0A%7D%0Abody%3Ahas%28%2Enutshell%29%20%2Esubtitle%20%7B%0Adisplay%3A%20inline%3B%0Afont%2Dsize%3A%209pt%3B%0A%7D%0A%2Enutshell%20%3E%20p%20%7B%0Amax%2Dwidth%3A%20none%3B%0Amargin%3A%201mm%200%202mm%3B%0Afont%2Dsize%3A%207%2E5pt%3B%0Aline%2Dheight%3A%201%2E35%3B%0A%7D%0A%2Ens%2Dgroup%20h2%20%7B%0Amargin%3A%202mm%200%201%2E5mm%3B%0Apadding%2Dbottom%3A%200%2E5mm%3B%0Afont%2Dsize%3A%2011pt%3B%0Abreak%2Dafter%3A%20avoid%3B%0A%7D%0A%0A%2Ens%2Dgrid%20%7B%0Agrid%2Dtemplate%2Dcolumns%3A%20repeat%284%2C%20minmax%280%2C%201fr%29%29%3B%0Agap%3A%202%2E5mm%3B%0A%7D%0A%2Ens%2Dcard%20%7B%0Apadding%3A%201%2E5mm%202mm%201mm%3B%0Afont%2Dsize%3A%206%2E6pt%3B%0Aline%2Dheight%3A%201%2E32%3B%0A%7D%0A%2Ens%2Dcard%20h3%20%7B%0Afont%2Dsize%3A%207%2E6pt%3B%0A%7D%0A%2Ens%2Dref%20%7B%0Afont%2Dsize%3A%206%2E6pt%3B%0A%7D%0A%2Ens%2Dcard%20pre%20code%2C%0A%2Ens%2Dcard%20%3Anot%28pre%29%20%3E%20code%20%7B%0Afont%2Dsize%3A%20inherit%3B%0A%7D%0A%2Ens%2Dcard%20div%2EsourceCode%20pre%20%7B%0Apadding%3A%200%2E8mm%201%2E2mm%3B%0Afont%2Dsize%3A%206pt%3B%0A%7D%0A%0A%2Ens%2Dcard%20%2Ekatex%2Ddisplay%20%7B%0Amargin%3A%200%2E8mm%200%3B%0Afont%2Dsize%3A%200%2E85em%3B%0A%7D%0A%2Ens%2Dcard%20p%20%7B%0Amargin%3A%201mm%200%3B%0A%7D%0A%2Ens%2Dcard%20table%20%7B%0Afont%2Dsize%3A%206%2E4pt%3B%0A%7D%0A%7D%0A" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="site-navbar">
+  <a class="site-brand" href="#">Python w systemach sztucznej inteligencji<span class="site-edition"> · edycja 2026/27</span></a>
+  <nav aria-label="Strony narzędzi">
+    <span class="site-nav-label">Strony narzędzi:</span>
+    <a href="https://docs.python.org/3/">Python</a>
+    <a href="https://numpy.org/doc/stable/">NumPy</a>
+    <a href="https://colab.research.google.com">Google Colab</a>
+    <a href="https://docs.astral.sh/uv/">uv</a>
+  </nav>
+</header>
+
+<header id="title-block-header">
+<h1 class="title">lab03: biblioteka NumPy</h1>
+<p class="subtitle">projekt: klasyfikator kNN dla obrazów cyfr</p>
+
+</header>
+
+<nav id="TOC" role="doc-toc">
+    <h2 id="toc-title">Spis treści</h2>
+   
+  <ul>
+  <li><a href="#wymagania" id="toc-wymagania">Wymagania</a></li>
+  <li><a href="#s1" id="toc-s1">1. Dane (<code>ex01</code>)</a></li>
+  <li><a href="#s2" id="toc-s2">2. Podział zbioru (<code>ex02</code>)</a></li>
+  <li><a href="#s3" id="toc-s3">3. Macierz odległości (<code>ex02</code>)</a></li>
+  <li><a href="#s4" id="toc-s4">4. Klasyfikator (<code>ex03</code>)</a></li>
+  <li><a href="#s5" id="toc-s5">5. Ocena (<code>ex03</code>)</a></li>
+  <li><a href="#s6" id="toc-s6">6. Miara podobieństwa (<code>ex03</code>)</a></li>
+  <li><a href="#s7" id="toc-s7">7. Testy własności (<code>ex04</code>)</a></li>
+  <li><a href="#s8" id="toc-s8">8. Rozszerzenia ★</a></li>
+  <li><a href="#zakres-quizu-2" id="toc-zakres-quizu-2">Zakres quizu 2</a></li>
+  </ul>
+</nav>
+<p>Klasyfikacja obrazów odręcznie pisanych cyfr klasyfikatorem <span class="math inline">k</span> najbliższych sąsiadów (<em>k-nearest neighbours</em>, kNN) zapisanym w NumPy, na przykładzie 1797 obrazów o rozmiarze 8 × 8 pikseli: od opisu danych i losowego podziału zbioru, przez macierz odległości obliczaną bez pętli, po predykcje identyczne z predykcjami biblioteki scikit-learn i ocenę klasyfikatora.</p>
+<ol type="1">
+<li><strong>Dane (krok 1, <code>ex01</code>).</strong> Przed budową klasyfikatora sprawdza się kształt i typ danych, liczebność klas i zakres wartości cech, bo od nich zależy wybór miary odległości i sposób oceny.</li>
+<li><strong>Podział zbioru (krok 2, <code>ex02</code>).</strong> Klasyfikator kNN zapamiętuje zbiór uczący, więc dla <span class="math inline">k = 1</span> najbliższym sąsiadem obrazu uczącego jest on sam i dokładność klasyfikacji na zbiorze uczącym wynosi 1 niezależnie od jakości klasyfikatora; ocenia się go na obrazach odłożonych przed budową.</li>
+<li><strong>Macierz odległości (krok 3, <code>ex02</code>).</strong> Predykcja klasyfikatora opiera się na macierzy odległości obrazów testowych od uczących. Pięć wersji funkcji, która ją oblicza, od pętli po listach do jednego iloczynu macierzy, różni się czasem wykonania o trzy rzędy wielkości.</li>
+<li><strong>Klasyfikator (krok 4, <code>ex03</code>).</strong> Predykcja składa się z sortowania indeksów, indeksowania tablicą indeksów i głosowania; poprawność sprawdza zgodność z klasyfikatorem biblioteki.</li>
+<li><strong>Ocena (krok 5, <code>ex03</code>).</strong> Dokładność klasyfikacji zależy od wylosowanego podziału, dlatego różnicę między wariantami klasyfikatora porównuje się z rozrzutem wyników między podziałami.</li>
+<li><strong>Miara podobieństwa (krok 6, <code>ex03</code>).</strong> Odległość euklidesowa zależy od jasności obrazu, a podobieństwo cosinusowe nie; wybór miary jest decyzją o tym, które różnice między obrazami mają znaczenie.</li>
+<li><strong>Testy własności (krok 7, <code>ex04</code>).</strong> Testy własności zabezpieczają funkcje projektu.</li>
+<li><strong>Rozszerzenia ★ (krok 8).</strong> Rozszerzenia sprawdzają klasyfikator najbliższego centroidu, standaryzację cech i szybszy wybór sąsiadów.</li>
+</ol>
+<p>Pojęcia, na których opiera się projekt, zawierają dokumenty <a href="lab03-concepts.html">lab03: kluczowe pojęcia</a> i <a href="math02-concepts.html">M2: algebra liniowa</a>; każdy krok wskazuje ich punkty. Te same działania na małych tablicach zawierają <a href="lab03-workbook.html">ćwiczenia lab03</a> i <a href="math02-workbook1.html">ćwiczenia M2</a>.</p>
+<h2 id="wymagania">Wymagania</h2>
+<ul>
+<li>Python 3.12 lub nowszy z bibliotekami <code>numpy</code>, <code>matplotlib</code>, <code>scikit-learn</code> (zbiór danych i klasyfikator wzorcowy) oraz, do <code>ex04</code>, <code>pytest</code>. W Google Colab wszystkie są zainstalowane. Lokalnie notebook można uruchomić w edytorze obsługującym notebooki (np. VS Code, Positron, PyCharm), w środowisku z tymi bibliotekami.</li>
+<li>Notebook <code>lab03-project.ipynb</code> z częściami <code>[ex01]</code>–<code>[ex04]</code>, po jednej na grupę kroków.</li>
+<li>Funkcje oznaczone <code># TODO</code> zgłaszają <code>NotImplementedError</code> do czasu uzupełnienia; pozostały kod notebooka działa od razu, a w miejscu wyniku nieuzupełnionej funkcji wypisuje <code>TODO</code>.</li>
+<li>Zadania bez ★ tworzą materiał podstawowy, który można wykonać bez zadań oznaczonych ★; te stanowią jego rozszerzenie.</li>
+<li>Dane to zbiór <code>load_digits</code> z biblioteki scikit-learn: 1797 obrazów odręcznie pisanych cyfr, każdy o rozmiarze 8 × 8 pikseli, z etykietą klasy (<em>class label</em>), czyli cyfrą od 0 do 9.</li>
+</ul>
+<h2 id="s1">1. Dane (<code>ex01</code>)</h2>
+<p>Pojęcia: <a href="lab03-concepts.html#digits">Zbiór danych jako tablica dwuwymiarowa</a>, <a href="lab03-concepts.html#axis">Redukcja wzdłuż osi</a>.</p>
+<ol type="1">
+<li><p>Zapoznaj się z kodem części <code>[ex01]</code> notebooka i uruchom go.</p></li>
+<li><p>Odczytaj kształt i typ elementów tablic <code>X</code> i <code>y</code>. Co jest wierszem, a co kolumną tablicy <code>X</code>? Jaki zakres mają wartości i ile bajtów zajmuje <code>X</code>? Czy zmiana typu na <code>uint8</code> straciłaby informację?</p></li>
+<li><p>Obraz jest wierszem tablicy <code>X</code>: <code>X[0].reshape(8, 8)</code>. Jaki kształt ma tablica <code>images</code> i dlaczego współdzieli pamięć z <code>X</code>? Co stałoby się z tablicą <code>X</code> po wykonaniu <code>image[:] = 0</code> (ćwiczenia lab03, <code>ex02</code>, punkt 8)?</p></li>
+<li><p>Ile obrazów ma każda klasa? Dlaczego liczebność klas trzeba znać przed oceną klasyfikatora?</p></li>
+<li><p>Jaki kształt ma tablica <code>class_means</code> i co pokazuje rysunek średnich obrazów? Trzy kolumny tablicy <code>X</code> mają odchylenie standardowe równe zeru: którym pikselom odpowiadają i jaką wartość mają? Co mówią o jasności obrazów najmniejsza, średnia i największa norma wiersza?</p></li>
+<li><p>Wyjaśnij wyrażenie <code>((X - x0) ** 2).sum(axis=1)</code>: jakie kształty mają <code>X</code>, <code>x0</code>, różnica i wynik? Dlaczego pierwszym indeksem zwróconym przez <code>np.argsort</code> jest 0 i jakie etykiety klas mają najbliższe obrazy?</p></li>
+</ol>
+<h2 id="s2">2. Podział zbioru (<code>ex02</code>)</h2>
+<p>Pojęcia: <a href="lab03-concepts.html#split">Losowy podział zbioru danych</a>.</p>
+<ol type="1">
+<li><p>Zapoznaj się z kodem części <code>[ex02]</code> notebooka i uruchom go. W miejscu wyników funkcji do uzupełnienia program wypisuje <code>TODO</code>.</p></li>
+<li><p>Ile obrazów ma zbiór uczący, a ile testowy? Dlaczego klasyfikatora kNN nie można oceniać na zbiorze uczącym?</p></li>
+<li><p>Porównaj liczebność klas w zbiorze testowym z liczebnością w całym zbiorze (krok 1). Skąd biorą się różnice i jak wpływają na ocenę?</p></li>
+</ol>
+<h2 id="s3">3. Macierz odległości (<code>ex02</code>)</h2>
+<p>Pojęcia: <a href="lab03-concepts.html#distmatrix">Macierz odległości</a>, <a href="lab03-concepts.html#identity">Kwadrat odległości wyrażony przez iloczyny skalarne i utrata cyfr znaczących</a>; M2, <a href="math02-concepts.html#norms">punkt A3</a>.</p>
+<p>Element <code>[i, j]</code> macierzy odległości jest kwadratem odległości obrazu testowego <code>i</code> od obrazu uczącego <code>j</code>.</p>
+<ol type="1">
+<li><p>Wyjaśnij działanie wersji 1–3 funkcji obliczającej macierz kwadratów odległości. Dlaczego do wskazania najbliższych sąsiadów wystarczają kwadraty odległości, bez pierwiastka?</p></li>
+<li><p>Uzupełnij wersję 4, <code>sq_dists_broadcast(A, B)</code>, która nie zawiera pętli (ćwiczenia lab03, <code>ex06</code>, punkt 4).</p></li>
+<li><p>Uzupełnij wersję 5, <code>pairwise_sq_dists(A, B)</code>, która oblicza wszystkie kwadraty odległości z tożsamości <span class="math inline">\lVert a - b\rVert^2 = \lVert a\rVert^2 + \lVert b\rVert^2 - 2\,a \cdot b</span> (ćwiczenia lab03, <code>ex06</code>, punkt 5).</p>
+<div class="wskazowka">
+<p>Kwadraty norm wszystkich wierszy: <code>(A ** 2).sum(axis=1)</code>. Sumę „każdy z każdym” daje rozgłaszanie tablicy o jednej kolumnie, <code>(m, 1)</code>, z tablicą o jednym wierszu, <code>(1, n)</code>. Iloczyny skalarne wszystkich par wierszy: <code>A @ B.T</code>, kształt <code>(m, n)</code>.</p>
+</div></li>
+<li><p>Porównaj czasy pięciu wersji. Gdzie w każdej z nich wykonuje się pętla po parach obrazów? Dlaczego wersja 4 nie jest szybsza od wersji 3, choć nie ma w niej pętli w Pythonie, i dlaczego wersja 5 jest od obu wielokrotnie szybsza? Ile pamięci zajmuje największa tablica pośrednia w wersjach 4 i 5?</p></li>
+<li><p>Ostatnia komórka części <code>[ex02]</code> sprawdza wersję 5 na punktach bliskich sobie, a odległych od początku układu współrzędnych. Jeśli wypisuje ujemne kwadraty odległości, popraw funkcję (ćwiczenia lab03, <code>ex06</code>, punkt 7). Dlaczego ten sam błąd nie wystąpił dla obrazów cyfr, dla których największa różnica od wersji 3 wynosi dokładnie zero?</p></li>
+</ol>
+<h2 id="s4">4. Klasyfikator (<code>ex03</code>)</h2>
+<p>Pojęcia: <a href="lab03-concepts.html#argsort">Sortowanie i zliczanie</a>, <a href="lab03-concepts.html#knn">Klasyfikator <span class="math inline">k</span> najbliższych sąsiadów</a>.</p>
+<ol type="1">
+<li><p>Zapoznaj się z kodem części <code>[ex03]</code> notebooka i uruchom go.</p></li>
+<li><p>Uzupełnij funkcję <code>knn_predict</code>, która dla każdego obrazu testowego zwraca etykietę klasy najczęstszą wśród <span class="math inline">k</span> najbliższych obrazów uczących; remis rozstrzyga na korzyść mniejszej etykiety klasy. Oczekiwany wydruk dla <span class="math inline">k = 1</span>: dokładność klasyfikacji <code>0.9917</code> i zgodność z biblioteką scikit-learn <code>1.0000</code>.</p>
+<div class="wskazowka">
+<p>Trzy kroki z ćwiczeń lab03 (<code>ex06</code>, punkt 6): indeksy <span class="math inline">k</span> najbliższych obrazów uczących, kształt <code>(m, k)</code>; ich etykiety klas, też <code>(m, k)</code>; głosowanie w każdym wierszu. Liczbę klas wyznacza <code>y_train.max() + 1</code>.</p>
+</div></li>
+<li><p>Co oznacza zgodność z biblioteką równa <code>1.0000</code> i dlaczego jest mocniejszym sprawdzianem poprawności funkcji niż wysoka dokładność klasyfikacji?</p></li>
+<li><p>★ Zapisz głosowanie bez pętli po obrazach testowych.</p></li>
+</ol>
+<h2 id="s5">5. Ocena (<code>ex03</code>)</h2>
+<ol type="1">
+<li><p>Porównaj dokładność klasyfikacji dla <span class="math inline">k = 1, 3, 5, 15</span>. Ilu obrazom testowym odpowiada różnica między największą a najmniejszą z nich?</p></li>
+<li><p>Obejrzyj obrazy błędnie sklasyfikowane dla <span class="math inline">k = 3</span>. Które cyfry są mylone i z którymi? Czy te błędy popełniłby człowiek?</p></li>
+<li><p>Ostatnia tabela wydruku podaje dokładność klasyfikacji dla pięciu podziałów zbioru, każdego z innym ziarnem. Jak duży jest rozrzut między podziałami przy ustalonym <span class="math inline">k</span> i jak ma się do różnic między wartościami <span class="math inline">k</span> przy ustalonym podziale? Czy z tych danych wynika, która wartość <span class="math inline">k</span> jest najlepsza?</p></li>
+</ol>
+<h2 id="s6">6. Miara podobieństwa (<code>ex03</code>)</h2>
+<p>Pojęcia: M2, <a href="math02-concepts.html#angle">punkt A4</a>.</p>
+<ol type="1">
+<li><p>Wyjaśnij wyniki ostatniej komórki części <code>[ex03]</code>: dlaczego po przyciemnieniu obrazów testowych o połowę dokładność klasyfikacji dla odległości euklidesowej spada, a dla podobieństwa cosinusowego nie?</p></li>
+<li><p>Funkcja <code>unit_rows</code> dzieli każdy wiersz przez jego normę. Dlaczego to wystarcza, by ten sam <code>knn_predict</code>, oparty na odległości euklidesowej, wybierał sąsiadów o największym podobieństwie cosinusowym (ćwiczenia M2, <code>ex01</code>, punkt 8 ★)?</p></li>
+<li><p>Kiedy niezależność od jasności jest zaletą miary, a kiedy wadą?</p></li>
+</ol>
+<h2 id="s7">7. Testy własności (<code>ex04</code>)</h2>
+<ol type="1">
+<li><p>Uruchom ostatnią komórkę notebooka: funkcja <code>run_tests</code> wywołuje każdy test i wypisuje <code>PASS</code> albo <code>FAIL</code>. Ile testów przechodzi przed uzupełnieniem funkcji z <code>ex02</code> i <code>ex03</code>, a ile po nim?</p></li>
+<li><p>Dla każdego testu nazwij własność, którą sprawdza. Które testy nie wymagają znajomości żadnej wartości wyniku?</p></li>
+<li><p>Usuń tymczasowo z funkcji <code>pairwise_sq_dists</code> zabezpieczenie <code>np.maximum</code> i uruchom testy. Który test przestaje przechodzić i co to mówi o pozostałych testach tej funkcji?</p></li>
+<li><p>★ Dopisz test, który sprawdza nierówność trójkąta <span class="math inline">d(a, c) \le d(a, b) + d(b, c)</span> dla odległości (nie ich kwadratów) między wierszami <code>POINTS_A</code>.</p></li>
+</ol>
+<h2 id="s8">8. Rozszerzenia ★</h2>
+<ol type="1">
+<li><p>Klasyfikator najbliższego centroidu przypisuje obrazowi klasę, której średni obraz (centroid) jest najbliżej. Zbuduj go ze zbioru uczącego i zmierz dokładność klasyfikacji na zbiorze testowym. Pokaż, że tę samą predykcję daje indeks największego elementu wektora <span class="math inline">Mx - \tfrac12 c</span>, gdzie wierszami macierzy <span class="math inline">M</span> są centroidy, a <span class="math inline">c_k = \lVert m_k\rVert^2</span>: klasyfikator jest odwzorowaniem afinicznym (M2, <a href="math02-concepts.html#linmap">punkt B1</a>), po którym następuje wybór największego elementu.</p></li>
+<li><p>Sprawdź, czy standaryzacja cech (ćwiczenia lab03, <code>ex03</code>, punkt 9) poprawia dokładność klasyfikacji. Średnie i odchylenia standardowe należy obliczyć ze zbioru uczącego i zastosować do obu zbiorów. Wyjaśnij wynik, odwołując się do tego, w jakich jednostkach wyrażone są cechy.</p></li>
+<li><p>Zastąp w <code>knn_predict</code> pełne sortowanie funkcją <code>np.argpartition</code> i porównaj czas dla <span class="math inline">k = 5</span>.</p></li>
+</ol>
+<h2 id="zakres-quizu-2">Zakres quizu 2</h2>
+<p>Quiz 2 obejmuje spotkania 3 i 4. W części dotyczącej projektu lab03 sprawdza, czy uczestnik potrafi:</p>
+<ol type="1">
+<li>zapisać macierz odległości wszystkich par wierszy bez pętli na dwa sposoby oraz podać kształty i rozmiar tablic pośrednich (krok 3, punkty 2–4);</li>
+<li>złożyć predykcję klasyfikatora kNN z sortowania indeksów, indeksowania tablicą indeksów i głosowania oraz obliczyć dokładność klasyfikacji jako średnią maski logicznej (krok 4, punkty 2, 3);</li>
+<li>ocenić klasyfikator: wyjaśnić, dlaczego nie ocenia się go na zbiorze uczącym, wyrazić różnicę dokładności klasyfikacji liczbą obrazów i porównać ją z rozrzutem między podziałami zbioru (krok 2, punkt 2; krok 5, punkty 1, 3);</li>
+<li>wyjaśnić, dlaczego odległość euklidesowa zależy od jasności obrazu, a podobieństwo cosinusowe nie (krok 6, punkty 1, 2).</li>
+</ol>
+<p>Zadania i kroki oznaczone ★ nie należą do zakresu quizu.</p>
+<footer class="site-footer">Stan na 22 listopada 2026</footer>
+
+<script>
+// Copy button in every code block.
+const copyIcon = '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/></svg>';
+const doneIcon = '<svg width="16" height="16" viewBox="0 0 16 16" fill="#3a78b1"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg>';
+document.querySelectorAll("div.sourceCode").forEach((block) => {
+  const button = document.createElement("button");
+  button.className = "copy-button";
+  button.title = "Kopiuj";
+  button.setAttribute("aria-label", "Kopiuj");
+  button.innerHTML = copyIcon;
+  button.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(block.querySelector("code").innerText);
+    button.innerHTML = doneIcon;
+    setTimeout(() => { button.innerHTML = copyIcon; }, 1500);
+  });
+  block.appendChild(button);
+});
+
+// Highlights the current section in the side panel.
+const tocLinks = [...document.querySelectorAll("#TOC a")];
+const markCurrent = () => {
+  // getElementById, not querySelector: heading ids may contain dots.
+  const passed = tocLinks.filter((a) => {
+    const h = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));
+    return h && h.getBoundingClientRect().top < 120;
+  });
+  const atEnd = innerHeight + scrollY >= document.body.scrollHeight - 2;
+  const current = atEnd ? tocLinks.at(-1) : passed.at(-1) ?? tocLinks[0];
+  tocLinks.forEach((a) => a.classList.toggle("active", a === current));
+};
+if (tocLinks.length) {
+  addEventListener("scroll", markCurrent, { passive: true });
+  markCurrent();
+}
+</script>
+
+
+
+
+</body></html>

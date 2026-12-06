@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl" xml:lang="pl"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>lab03 · ćwiczenia</title>
+<style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+width: 0.8em;
+margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
+}
+</style>
+
+
+<link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&amp;family=Source+Code+Pro&amp;display=swap">
+
+  
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var head = document.getElementsByTagName("head")[0];
+      var link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = "https://cdn.jsdelivr.net/npm/katex@0.13.11/dist/katex.min.css";
+      head.appendChild(link);
+      
+      function renderMathElements() {
+        var mathElements = document.getElementsByClassName("math");
+        var macros = [];
+        for (var i = 0; i < mathElements.length; i++) {
+          var texText = mathElements[i].firstChild;
+          if (mathElements[i].tagName == "SPAN") {
+            if (window.katex) {
+              window.katex.render(texText.data, mathElements[i], {
+                displayMode: mathElements[i].classList.contains('display'),
+                throwOnError: false,
+                macros: macros,
+                fleqn: false
+              });
+            } else {
+              console.error("KaTeX has not been loaded correctly, as not found globally.");
+            }
+          }
+        }
+      }
+
+      var script = document.createElement("script");
+      script.src = "https://cdn.jsdelivr.net/npm/katex@0.13.11/dist/katex.min.js";
+      script.onload = renderMathElements;
+      
+      // Check for RequireJS and AMD detection as it conflicts with KaTeX loading.
+      if (typeof require === 'function' && typeof define === 'function' && define.amd) {
+        // Disable require.js AMD detection temporarily, as it conflicts with KaTeX loading using CommonJS
+        var disableAmdScript = document.createElement("script");
+        disableAmdScript.textContent = 'window._amd_backup = window.define.amd; window.define.amd = false;';
+        head.appendChild(disableAmdScript);
+        
+        // overwrite onload to restore Require.js AMD detection
+        script.onload = function() {
+          // Restore Require.js AMD detection
+          window.define.amd = window._amd_backup;
+          delete window._amd_backup;
+          renderMathElements();
+        };
+      }
+
+      head.appendChild(script);
+    });
+  </script>
+  
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link href="data:text/css,%0Ahtml%20%7B%0Ascroll%2Dbehavior%3A%20smooth%3B%0Ascroll%2Dpadding%2Dtop%3A%205rem%3B%0A%7D%0Abody%20%7B%0Amax%2Dwidth%3A%2054rem%3B%0Amargin%3A%200%200%200%20225px%3B%0Apadding%3A%205%2E5rem%201%2E75rem%200%3B%0Acolor%3A%20%23242426%3B%0Afont%3A%201%2E0625rem%2F1%2E7%20%22Open%20Sans%22%2C%20%22Segoe%20UI%22%2C%20Roboto%2C%20%22Helvetica%20Neue%22%2C%20Arial%2C%20sans%2Dserif%3B%0A%7D%0Aa%20%7B%0Acolor%3A%20%233a78b1%3B%0A%7D%0Aa%3Ahover%20%7B%0Acolor%3A%20%232e6090%3B%0A%7D%0Ah1%2C%0Ah2%20%7B%0Afont%2Dweight%3A%20400%3B%0Aline%2Dheight%3A%201%2E2%3B%0A%7D%0Ah1%20%7B%0Afont%2Dsize%3A%202%2E25rem%3B%0Amargin%3A%200%200%201rem%3B%0A%7D%0Ah2%20%7B%0Afont%2Dsize%3A%201%2E75rem%3B%0Amargin%3A%202%2E5rem%200%201rem%3B%0Apadding%2Dbottom%3A%200%2E5rem%3B%0Aborder%2Dbottom%3A%201px%20solid%20%23dee2e6%3B%0A%7D%0A%0Abody%3Anot%28%3Ahas%28%2Enutshell%29%29%20%23title%2Dblock%2Dheader%20%7B%0Amargin%2Dbottom%3A%201%2E5rem%3B%0Apadding%2Dbottom%3A%200%2E75rem%3B%0Aborder%2Dbottom%3A%201px%20solid%20%23dee2e6%3B%0A%7D%0A%0A%2Esite%2Dnavbar%20%7B%0Aposition%3A%20fixed%3B%0Az%2Dindex%3A%2010%3B%0Atop%3A%200%3B%0Aleft%3A%200%3B%0Aright%3A%200%3B%0Adisplay%3A%20flex%3B%0Aalign%2Ditems%3A%20center%3B%0Ajustify%2Dcontent%3A%20space%2Dbetween%3B%0Agap%3A%201rem%3B%0Aheight%3A%203%2E75rem%3B%0Apadding%3A%200%201%2E75rem%3B%0Abackground%3A%20%23fff%3B%0Aborder%2Dbottom%3A%201px%20solid%20%23d1dbe5%3B%0A%7D%0A%2Esite%2Dbrand%20%7B%0Acolor%3A%20%23242426%3B%0Afont%2Dsize%3A%201%2E3rem%3B%0Afont%2Dweight%3A%20600%3B%0Atext%2Ddecoration%3A%20none%3B%0A%7D%0A%2Esite%2Dnavbar%20nav%20%7B%0Adisplay%3A%20flex%3B%0Aalign%2Ditems%3A%20baseline%3B%0Agap%3A%201rem%3B%0Afont%2Dsize%3A%200%2E95rem%3B%0A%7D%0A%2Esite%2Dnav%2Dlabel%20%7B%0Acolor%3A%20%23707073%3B%0A%7D%0A%2Esite%2Dnavbar%20nav%20a%20%7B%0Acolor%3A%20%233a78b1%3B%0Atext%2Ddecoration%3A%20none%3B%0A%7D%0A%2Esite%2Dnavbar%20nav%20a%3Ahover%20%7B%0Atext%2Ddecoration%3A%20underline%3B%0A%7D%0A%0A%23TOC%20%7B%0Aposition%3A%20fixed%3B%0Atop%3A%203%2E75rem%3B%0Aleft%3A%200%3B%0Abottom%3A%200%3B%0Abox%2Dsizing%3A%20border%2Dbox%3B%0Awidth%3A%20225px%3B%0Apadding%3A%201%2E5rem%200%2E75rem%3B%0Aborder%2Dright%3A%201px%20solid%20%23dee2e6%3B%0Afont%2Dsize%3A%200%2E95rem%3B%0Aline%2Dheight%3A%201%2E3%3B%0A%7D%0A%23toc%2Dtitle%20%7B%0Amargin%3A%200%200%200%2E75rem%3B%0Apadding%3A%200%200%2E5rem%3B%0Aborder%3A%20none%3B%0Afont%2Dsize%3A%201%2E05rem%3B%0Afont%2Dweight%3A%20400%3B%0A%7D%0A%23TOC%20ul%20%7B%0Alist%2Dstyle%3A%20none%3B%0Amargin%3A%200%3B%0Apadding%3A%200%3B%0A%7D%0A%23TOC%20a%20%7B%0Adisplay%3A%20block%3B%0Amargin%2Dbottom%3A%200%2E2rem%3B%0Apadding%3A%200%2E3rem%200%2E5rem%3B%0Aborder%2Dradius%3A%200%2E35rem%3B%0Acolor%3A%20%23595959%3B%0Atext%2Ddecoration%3A%20none%3B%0A%7D%0A%23TOC%20a%3Ahover%2C%0A%23TOC%20a%2Eactive%20%7B%0Acolor%3A%20%233a78b1%3B%0A%7D%0A%23TOC%20a%2Eactive%20%7B%0Abackground%3A%20%23ebf1f7%3B%0A%7D%0A%0Acode%2C%0Apre%20%7B%0Afont%2Dfamily%3A%20%22Source%20Code%20Pro%22%2C%20Menlo%2C%20Consolas%2C%20monospace%3B%0Afont%2Dsize%3A%200%2E875rem%3B%0A%7D%0A%3Anot%28pre%29%20%3E%20code%20%7B%0Acolor%3A%20%237d12ba%3B%0Abackground%3A%20%23f8f9fa%3B%0Aborder%2Dradius%3A%200%2E25rem%3B%0Apadding%3A%200%2E125rem%200%2E25rem%3B%0A%7D%0Adiv%2EsourceCode%20%7B%0Aposition%3A%20relative%3B%0Amargin%3A%201%2E5rem%200%202rem%3B%0Aborder%2Dradius%3A%200%2E25rem%3B%0Abackground%3A%20%23fcfcfd%3B%0Abox%2Dshadow%3A%200%200%202px%20rgba%285%2C%2010%2C%2015%2C%200%2E14%29%2C%200%202px%204px%20rgba%2829%2C%2031%2C%2033%2C%200%2E16%29%3B%0A%7D%0Adiv%2EsourceCode%20pre%20%7B%0Amargin%3A%200%3B%0Apadding%3A%200%2E75rem%202%2E75rem%200%2E75rem%201rem%3B%0Aoverflow%2Dx%3A%20auto%3B%0Aline%2Dheight%3A%201%2E5%3B%0A%7D%0A%0A%2Ecell%2Doutput%2Dstdout%20pre%20%7B%0Amargin%3A%20%2D1%2E25rem%200%201%2E75rem%3B%0Apadding%3A%200%2E4rem%201rem%3B%0Aborder%2Dleft%3A%203px%20solid%20%23dee2e6%3B%0Aline%2Dheight%3A%201%2E5%3B%0Aoverflow%2Dx%3A%20auto%3B%0A%7D%0A%2Ecell%2Doutput%2Ddisplay%20img%20%7B%0Adisplay%3A%20block%3B%0Amargin%3A%200%2E5rem%20auto%201%2E25rem%3B%0A%7D%0A%0Atable%20%7B%0Aborder%2Dcollapse%3A%20collapse%3B%0Amargin%3A%201rem%200%201%2E5rem%3B%0A%7D%0Ath%2C%0Atd%20%7B%0Apadding%3A%200%2E3rem%202rem%200%2E3rem%200%3B%0Aborder%2Dbottom%3A%201px%20solid%20%23eef0f2%3B%0Atext%2Dalign%3A%20left%3B%0Avertical%2Dalign%3A%20baseline%3B%0A%7D%0Athead%20th%20%7B%0Aborder%2Dbottom%2Dcolor%3A%20%23c9ced4%3B%0Afont%2Dweight%3A%20600%3B%0A%7D%0A%0A%2Ekw%2C%20%2Ecf%2C%20%2Eat%2C%20%2Edt%2C%20%2Ebu%2C%20%2Eex%2C%20%2Epp%20%7B%20color%3A%20%23d73a49%3B%20%7D%0A%2Efu%20%7B%20color%3A%20%236f42c1%3B%20%7D%0A%2Est%2C%20%2Ess%2C%20%2Evs%2C%20%2Ech%2C%20%2Eim%20%7B%20color%3A%20%23032f62%3B%20%7D%0A%2Edv%2C%20%2Efl%2C%20%2Ebn%2C%20%2Ecn%2C%20%2Esc%20%7B%20color%3A%20%23005cc5%3B%20%7D%0A%2Eco%2C%20%2Edo%2C%20%2Ean%2C%20%2Ecv%2C%20%2Ein%2C%20%2Ere%20%7B%20color%3A%20%236a737d%3B%20%7D%0A%2Eva%20%7B%20color%3A%20%23e36209%3B%20%7D%0A%2Eop%20%7B%20color%3A%20%2324292e%3B%20%7D%0A%2Ecopy%2Dbutton%20%7B%0Aposition%3A%20absolute%3B%0Atop%3A%200%2E45rem%3B%0Aright%3A%200%2E5rem%3B%0Adisplay%3A%20flex%3B%0Apadding%3A%200%2E2rem%3B%0Aborder%3A%20none%3B%0Abackground%3A%20none%3B%0Acolor%3A%20%238a8a8d%3B%0Acursor%3A%20pointer%3B%0A%7D%0A%2Ecopy%2Dbutton%3Ahover%20%7B%0Acolor%3A%20%233a78b1%3B%0A%7D%0A%0A%2Ecustom%2Dcard%2Dgrid%20%7B%0Adisplay%3A%20grid%3B%0Agrid%2Dtemplate%2Dcolumns%3A%20repeat%282%2C%201fr%29%3B%0Agap%3A%201%2E5rem%3B%0Amargin%3A%202%2E5rem%200%3B%0A%7D%0A%2Ecustom%2Dcard%20%7B%0Apadding%3A%201%2E25rem%3B%0Aborder%3A%201px%20solid%20%233a78b1%3B%0Aborder%2Dradius%3A%2012px%3B%0Abox%2Dshadow%3A%200%204px%2020px%20rgba%2887%2C%2089%2C%2089%2C%200%2E08%29%3B%0Atransition%3A%20transform%200%2E3s%20ease%2C%20box%2Dshadow%200%2E3s%20ease%3B%0A%7D%0A%2Ecustom%2Dcard%3Ahover%20%7B%0Atransform%3A%20translateY%28%2D4px%29%3B%0Abox%2Dshadow%3A%200%208px%2030px%20rgba%2887%2C%2089%2C%2089%2C%200%2E12%29%3B%0A%7D%0A%2Ecustom%2Dcard%20p%20%7B%0Amargin%3A%200%200%200%2E5rem%3B%0Acolor%3A%20%23707073%3B%0Afont%2Dsize%3A%200%2E95rem%3B%0Aline%2Dheight%3A%201%2E6%3B%0A%7D%0A%2Ecustom%2Dcard%2Dicon%20%7B%0Adisplay%3A%20flex%3B%0Aalign%2Ditems%3A%20center%3B%0Ajustify%2Dcontent%3A%20center%3B%0Awidth%3A%2045px%3B%0Aheight%3A%2045px%3B%0Amargin%2Dbottom%3A%201rem%3B%0Aborder%2Dradius%3A%2012px%3B%0Abackground%3A%20%233a78b1%3B%0A%7D%0A%2Ecustom%2Dcard%2Dtitle%20%7B%0Acolor%3A%20%23242426%3B%0Afont%2Dsize%3A%201%2E2rem%3B%0Afont%2Dweight%3A%20600%3B%0A%7D%0A%0Ablockquote%20%7B%0Amargin%3A%201%2E5rem%200%3B%0Aborder%3A%201px%20solid%20%23dee2e6%3B%0Aborder%2Dleft%3A%205px%20solid%20%233a78b1%3B%0Aborder%2Dradius%3A%200%2E25rem%3B%0Afont%2Dsize%3A%200%2E9rem%3B%0A%7D%0Ablockquote%20p%20%7B%0Amargin%3A%200%3B%0Apadding%3A%200%2E5rem%200%2E6rem%3B%0A%7D%0Ablockquote%20p%3Afirst%2Dchild%20%7B%0Adisplay%3A%20flex%3B%0Aalign%2Ditems%3A%20center%3B%0Agap%3A%200%2E35rem%3B%0Apadding%3A%200%2E25rem%200%2E6rem%3B%0Abackground%3A%20%23ebf1f7%3B%0A%7D%0Ablockquote%20p%3Afirst%2Dchild%3A%3Abefore%20%7B%0Acontent%3A%20url%28%27data%3Aimage%2Fsvg%2Bxml%2C%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww%2Ew3%2Eorg%2F2000%2Fsvg%22%20width%3D%2215%22%20height%3D%2215%22%20fill%3D%22%2523346c9f%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M8%2015A7%207%200%201%201%208%201a7%207%200%200%201%200%2014zm0%201A8%208%200%201%200%208%200a8%208%200%200%200%200%2016z%22%2F%3E%3Cpath%20d%3D%22m8%2E93%206%2E588%2D2%2E29%2E287%2D%2E082%2E38%2E45%2E083c%2E294%2E07%2E352%2E176%2E288%2E469l%2D%2E738%203%2E468c%2D%2E194%2E897%2E105%201%2E319%2E808%201%2E319%2E545%200%201%2E178%2D%2E252%201%2E465%2D%2E598l%2E088%2D%2E416c%2D%2E2%2E176%2D%2E492%2E246%2D%2E686%2E246%2D%2E275%200%2D%2E375%2D%2E193%2D%2E304%2D%2E533L8%2E93%206%2E588zM9%204%2E5a1%201%200%201%201%2D2%200%201%201%200%200%201%202%200z%22%2F%3E%3C%2Fsvg%3E%27%29%3B%0Aheight%3A%2015px%3B%0Aline%2Dheight%3A%200%3B%0A%7D%0Adt%20%7B%0Amargin%2Dtop%3A%201rem%3B%0A%7D%0Add%20%7B%0Amargin%3A%200%3B%0A%7D%0A%0A%2Esite%2Dfooter%20%7B%0Amargin%2Dtop%3A%203rem%3B%0Apadding%3A%201rem%200%3B%0Aborder%2Dtop%3A%201px%20solid%20%23dee2e6%3B%0Acolor%3A%20%23757575%3B%0Afont%2Dsize%3A%200%2E85rem%3B%0Atext%2Dalign%3A%20center%3B%0A%7D%0A%0A%40media%20%28max%2Dwidth%3A%2062rem%29%20%7B%0Abody%20%7B%0Amargin%2Dleft%3A%20auto%3B%0Amargin%2Dright%3A%20auto%3B%0Apadding%2Dleft%3A%201%2E25rem%3B%0Apadding%2Dright%3A%201%2E25rem%3B%0A%7D%0A%23TOC%2C%0A%2Esite%2Dnav%2Dlabel%2C%0A%2Esite%2Dedition%20%7B%0Adisplay%3A%20none%3B%0A%7D%0A%2Esite%2Dnavbar%20nav%20a%20%7B%0Awhite%2Dspace%3A%20nowrap%3B%0A%7D%0A%2Ecustom%2Dcard%2Dgrid%20%7B%0Agrid%2Dtemplate%2Dcolumns%3A%201fr%3B%0A%7D%0A%7D%0A%0A%40media%20%28max%2Dwidth%3A%2040rem%29%20%7B%0A%2Esite%2Dnavbar%20%7B%0Apadding%3A%200%201%2E25rem%3B%0A%7D%0A%2Esite%2Dnavbar%20nav%20%7B%0Adisplay%3A%20none%3B%0A%7D%0A%2Esite%2Dbrand%20%7B%0Afont%2Dsize%3A%201%2E05rem%3B%0Aline%2Dheight%3A%201%2E25%3B%0A%7D%0A%7D%0A%0A%2Epanel%2Dtabset%20%3E%20ul%20%7B%0Adisplay%3A%20flex%3B%0Agap%3A%200%2E25rem%3B%0Amargin%3A%201%2E5rem%200%200%3B%0Apadding%3A%200%3B%0Alist%2Dstyle%3A%20none%3B%0Aborder%2Dbottom%3A%201px%20solid%20%23dee2e6%3B%0A%7D%0A%2Epanel%2Dtabset%20%3E%20ul%20%3E%20li%20%3E%20a%20%7B%0Adisplay%3A%20block%3B%0Apadding%3A%200%2E35rem%200%2E9rem%3B%0Aborder%3A%201px%20solid%20transparent%3B%0Aborder%2Dbottom%3A%20none%3B%0Aborder%2Dradius%3A%200%2E25rem%200%2E25rem%200%200%3B%0Acolor%3A%20%23595959%3B%0Afont%2Dsize%3A%200%2E95rem%3B%0Atext%2Ddecoration%3A%20none%3B%0A%7D%0A%2Epanel%2Dtabset%20%3E%20ul%20%3E%20li%20%3E%20a%2Eactive%20%7B%0Aborder%2Dcolor%3A%20%23dee2e6%3B%0Abackground%3A%20%23ebf1f7%3B%0Acolor%3A%20%23242426%3B%0A%7D%0A%2Epanel%2Dtabset%20%3E%20%2Etab%2Dcontent%20%3E%20div%20%7B%0Adisplay%3A%20none%3B%0A%7D%0A%2Epanel%2Dtabset%20%3E%20%2Etab%2Dcontent%20%3E%20div%2Eactive%20%7B%0Adisplay%3A%20block%3B%0A%7D%0A%0A%2Einterpretacja%2C%0A%2Epulapka%2C%0A%2Ewskazowka%2C%0A%2Eprowadzacy%2C%0A%2Euwaga%2C%0A%2Ewyjasnienie%20%7B%0Amargin%3A%201%2E5rem%200%3B%0Apadding%3A%200%2E6rem%200%2E9rem%3B%0Aborder%3A%201px%20solid%20%23dee2e6%3B%0Aborder%2Dleft%2Dwidth%3A%205px%3B%0Aborder%2Dradius%3A%200%2E25rem%3B%0Afont%2Dsize%3A%200%2E95rem%3B%0A%7D%0A%2Einterpretacja%3A%3Abefore%2C%0A%2Epulapka%3A%3Abefore%2C%0A%2Ewskazowka%3A%3Abefore%2C%0A%2Eprowadzacy%3A%3Abefore%2C%0A%2Euwaga%3A%3Abefore%2C%0A%2Ewyjasnienie%20%3E%20summary%20%7B%0Adisplay%3A%20block%3B%0Amargin%2Dbottom%3A%200%2E35rem%3B%0Afont%2Dweight%3A%20600%3B%0Afont%2Dsize%3A%200%2E85rem%3B%0Aletter%2Dspacing%3A%200%2E02em%3B%0Atext%2Dtransform%3A%20uppercase%3B%0A%7D%0A%2Einterpretacja%20%7B%20border%2Dleft%2Dcolor%3A%20%233a78b1%3B%20background%3A%20%23f6f9fc%3B%20%7D%0A%2Einterpretacja%3A%3Abefore%20%7B%20content%3A%20%22Interpretacja%22%3B%20color%3A%20%232e6090%3B%20%7D%0A%2Epulapka%20%7B%20border%2Dleft%2Dcolor%3A%20%23d9534f%3B%20background%3A%20%23fdf7f7%3B%20%7D%0A%2Epulapka%3A%3Abefore%20%7B%20content%3A%20%22Pu%C5%82apka%22%3B%20color%3A%20%23b03a37%3B%20%7D%0A%2Ewskazowka%20%7B%20border%2Dleft%2Dcolor%3A%20%235a9c4c%3B%20background%3A%20%23f6faf5%3B%20%7D%0A%2Ewskazowka%3A%3Abefore%20%7B%20content%3A%20%22Wskaz%C3%B3wka%22%3B%20color%3A%20%233f7a33%3B%20%7D%0A%2Eprowadzacy%20%7B%20border%2Dleft%2Dcolor%3A%20%23e0a800%3B%20background%3A%20%23fffaeb%3B%20%7D%0A%2Eprowadzacy%3A%3Abefore%20%7B%20content%3A%20%22Dla%20prowadz%C4%85cego%22%3B%20color%3A%20%238a6d00%3B%20%7D%0A%0A%2Euwaga%20%7B%20border%2Dleft%2Dcolor%3A%20%237a4fb5%3B%20background%3A%20%23f9f6fd%3B%20%7D%0A%2Euwaga%3A%3Abefore%20%7B%20content%3A%20%22Uwaga%22%3B%20color%3A%20%235e3a92%3B%20%7D%0A%2Ewyjasnienie%20%7B%20border%2Dleft%2Dcolor%3A%20%238a8a8d%3B%20background%3A%20%23f8f9fa%3B%20%7D%0A%2Ewyjasnienie%20%3E%20summary%20%7B%20cursor%3A%20pointer%3B%20color%3A%20%23595959%3B%20%7D%0A%2Einterpretacja%20p%3Alast%2Dchild%2C%0A%2Epulapka%20p%3Alast%2Dchild%2C%0A%2Ewskazowka%20p%3Alast%2Dchild%2C%0A%2Eprowadzacy%20p%3Alast%2Dchild%2C%0A%2Euwaga%20p%3Alast%2Dchild%2C%0A%2Ewyjasnienie%20p%3Alast%2Dchild%20%7B%0Amargin%2Dbottom%3A%200%3B%0A%7D%0A%2Eopt%20%7B%0Acolor%3A%20%238a6d00%3B%0Afont%2Dsize%3A%200%2E85em%3B%0Avertical%2Dalign%3A%20super%3B%0A%7D%0Aimg%20%7B%0Amax%2Dwidth%3A%20100%25%3B%0A%7D%0A%0Abody%3Ahas%28%2Enutshell%29%20%7B%0Amax%2Dwidth%3A%2084rem%3B%0Amargin%3A%200%20auto%3B%0A%7D%0A%2Enutshell%20%3E%20p%20%7B%0Amax%2Dwidth%3A%2054rem%3B%0A%7D%0A%2Ens%2Da%20%7B%20%2D%2Dns%2Dcolour%3A%20%233a78b1%3B%20%7D%0A%2Ens%2Db%20%7B%20%2D%2Dns%2Dcolour%3A%20%235a9c4c%3B%20%7D%0A%2Ens%2Dc%20%7B%20%2D%2Dns%2Dcolour%3A%20%236f42c1%3B%20%7D%0A%2Ens%2Dd%20%7B%20%2D%2Dns%2Dcolour%3A%20%23c77700%3B%20%7D%0A%2Ens%2De%20%7B%20%2D%2Dns%2Dcolour%3A%20%231f8a8a%3B%20%7D%0A%2Ens%2Df%20%7B%20%2D%2Dns%2Dcolour%3A%20%23a8456b%3B%20%7D%0A%2Ens%2Dgroup%20h2%20%7B%0Acolor%3A%20var%28%2D%2Dns%2Dcolour%29%3B%0Aborder%2Dbottom%2Dcolor%3A%20var%28%2D%2Dns%2Dcolour%29%3B%0A%7D%0A%0A%2Ens%2Dgrid%20%7B%0Adisplay%3A%20grid%3B%0Agrid%2Dtemplate%2Dcolumns%3A%20repeat%28auto%2Dfill%2C%20minmax%2825rem%2C%201fr%29%29%3B%0Agap%3A%201rem%3B%0A%7D%0A%2Ens%2Dcard%20%7B%0Apadding%3A%200%2E6rem%200%2E85rem%200%2E4rem%3B%0Aborder%3A%201px%20solid%20%23dee2e6%3B%0Aborder%2Dtop%3A%205px%20solid%20var%28%2D%2Dns%2Dcolour%29%3B%0Aborder%2Dradius%3A%200%2E35rem%3B%0Afont%2Dsize%3A%200%2E875rem%3B%0Aline%2Dheight%3A%201%2E45%3B%0Abreak%2Dinside%3A%20avoid%3B%0A%7D%0A%2Ens%2Dcard%20h3%20%7B%0Aposition%3A%20relative%3B%0Amargin%3A%200%200%200%2E35rem%3B%0Apadding%2Dright%3A%202%2E6rem%3B%0Afont%2Dsize%3A%200%2E98rem%3B%0Afont%2Dweight%3A%20600%3B%0Aline%2Dheight%3A%201%2E3%3B%0A%7D%0A%2Ens%2Dref%20%7B%0Aposition%3A%20absolute%3B%0Atop%3A%200%2E1rem%3B%0Aright%3A%200%3B%0Afont%2Dsize%3A%200%2E8rem%3B%0Afont%2Dweight%3A%20400%3B%0Atext%2Ddecoration%3A%20none%3B%0A%7D%0A%2Ens%2Dcard%20img%20%7B%0Adisplay%3A%20block%3B%0Awidth%3A%20100%25%3B%0Aheight%3A%20auto%3B%0Amargin%3A%200%2E2rem%200%200%2E3rem%3B%0A%7D%0A%2Ens%2Dcard%20p%20%7B%0Amargin%3A%200%2E35rem%200%3B%0A%7D%0A%2Ens%2Dcard%20div%2EsourceCode%20%7B%0Amargin%3A%200%2E4rem%200%3B%0Abox%2Dshadow%3A%20none%3B%0Aborder%3A%201px%20solid%20%23e5e8eb%3B%0A%7D%0A%2Ens%2Dcard%20div%2EsourceCode%20pre%20%7B%0Apadding%3A%200%2E3rem%200%2E55rem%3B%0Awhite%2Dspace%3A%20pre%2Dwrap%3B%0Afont%2Dsize%3A%200%2E78rem%3B%0Aline%2Dheight%3A%201%2E4%3B%0A%7D%0A%2Ens%2Dcard%20%2Ekatex%2Ddisplay%20%7B%0Amargin%3A%200%2E4rem%200%3B%0Aoverflow%2Dx%3A%20auto%3B%0Afont%2Dsize%3A%200%2E9em%3B%0A%7D%0A%0A%2Ens%2Dcard%20%2Ecopy%2Dbutton%20%7B%0Adisplay%3A%20none%3B%0A%7D%0A%2Ens%2Dcard%20table%20%7B%0Aborder%2Dcollapse%3A%20collapse%3B%0Afont%2Dsize%3A%200%2E8rem%3B%0A%7D%0A%2Ens%2Dcard%20th%2C%0A%2Ens%2Dcard%20td%20%7B%0Apadding%3A%200%2E15rem%200%2E5rem%200%2E15rem%200%3B%0Aborder%2Dbottom%3A%201px%20solid%20%23eef0f2%3B%0Atext%2Dalign%3A%20left%3B%0A%7D%0A%2Ens%2Dwarn%20%7B%0Acolor%3A%20%23b03a37%3B%0Afont%2Dweight%3A%20600%3B%0A%7D%0A%40media%20print%20%7B%0A%40page%20%7B%0Asize%3A%20A4%20landscape%3B%0Amargin%3A%207mm%3B%0A%7D%0Abody%3Ahas%28%2Enutshell%29%20%7B%0Amax%2Dwidth%3A%20none%3B%0Apadding%3A%200%3B%0Afont%2Dsize%3A%208pt%3B%0Aprint%2Dcolor%2Dadjust%3A%20exact%3B%0A%2Dwebkit%2Dprint%2Dcolor%2Dadjust%3A%20exact%3B%0A%7D%0Abody%3Ahas%28%2Enutshell%29%20%2Esite%2Dnavbar%2C%0Abody%3Ahas%28%2Enutshell%29%20%2Esite%2Dfooter%2C%0A%2Ecopy%2Dbutton%20%7B%0Adisplay%3A%20none%3B%0A%7D%0Abody%3Ahas%28%2Enutshell%29%20h1%20%7B%0Adisplay%3A%20inline%3B%0Amargin%2Dright%3A%201rem%3B%0Afont%2Dsize%3A%2015pt%3B%0A%7D%0Abody%3Ahas%28%2Enutshell%29%20%2Esubtitle%20%7B%0Adisplay%3A%20inline%3B%0Afont%2Dsize%3A%209pt%3B%0A%7D%0A%2Enutshell%20%3E%20p%20%7B%0Amax%2Dwidth%3A%20none%3B%0Amargin%3A%201mm%200%202mm%3B%0Afont%2Dsize%3A%207%2E5pt%3B%0Aline%2Dheight%3A%201%2E35%3B%0A%7D%0A%2Ens%2Dgroup%20h2%20%7B%0Amargin%3A%202mm%200%201%2E5mm%3B%0Apadding%2Dbottom%3A%200%2E5mm%3B%0Afont%2Dsize%3A%2011pt%3B%0Abreak%2Dafter%3A%20avoid%3B%0A%7D%0A%0A%2Ens%2Dgrid%20%7B%0Agrid%2Dtemplate%2Dcolumns%3A%20repeat%284%2C%20minmax%280%2C%201fr%29%29%3B%0Agap%3A%202%2E5mm%3B%0A%7D%0A%2Ens%2Dcard%20%7B%0Apadding%3A%201%2E5mm%202mm%201mm%3B%0Afont%2Dsize%3A%206%2E6pt%3B%0Aline%2Dheight%3A%201%2E32%3B%0A%7D%0A%2Ens%2Dcard%20h3%20%7B%0Afont%2Dsize%3A%207%2E6pt%3B%0A%7D%0A%2Ens%2Dref%20%7B%0Afont%2Dsize%3A%206%2E6pt%3B%0A%7D%0A%2Ens%2Dcard%20pre%20code%2C%0A%2Ens%2Dcard%20%3Anot%28pre%29%20%3E%20code%20%7B%0Afont%2Dsize%3A%20inherit%3B%0A%7D%0A%2Ens%2Dcard%20div%2EsourceCode%20pre%20%7B%0Apadding%3A%200%2E8mm%201%2E2mm%3B%0Afont%2Dsize%3A%206pt%3B%0A%7D%0A%0A%2Ens%2Dcard%20%2Ekatex%2Ddisplay%20%7B%0Amargin%3A%200%2E8mm%200%3B%0Afont%2Dsize%3A%200%2E85em%3B%0A%7D%0A%2Ens%2Dcard%20p%20%7B%0Amargin%3A%201mm%200%3B%0A%7D%0A%2Ens%2Dcard%20table%20%7B%0Afont%2Dsize%3A%206%2E4pt%3B%0A%7D%0A%7D%0A" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="site-navbar">
+  <a class="site-brand" href="#">Python w systemach sztucznej inteligencji<span class="site-edition"> · edycja 2026/27</span></a>
+  <nav aria-label="Strony narzędzi">
+    <span class="site-nav-label">Strony narzędzi:</span>
+    <a href="https://docs.python.org/3/">Python</a>
+    <a href="https://numpy.org/doc/stable/">NumPy</a>
+    <a href="https://colab.research.google.com">Google Colab</a>
+    <a href="https://docs.astral.sh/uv/">uv</a>
+  </nav>
+</header>
+
+<header id="title-block-header">
+<h1 class="title">lab03: biblioteka NumPy</h1>
+<p class="subtitle">ćwiczenia</p>
+
+</header>
+
+<nav id="TOC" role="doc-toc">
+    <h2 id="toc-title">Spis treści</h2>
+   
+  <ul>
+  <li><a href="#wymagania" id="toc-wymagania">Wymagania</a></li>
+  <li><a href="#ex01" id="toc-ex01">[<code>ex01</code>] Tablica i typ elementów</a></li>
+  <li><a href="#ex02" id="toc-ex02">[<code>ex02</code>] Indeksowanie, widoki i kopie</a></li>
+  <li><a href="#ex03" id="toc-ex03">[<code>ex03</code>] Funkcje uniwersalne, redukcje i rozgłaszanie</a></li>
+  <li><a href="#ex04" id="toc-ex04">[<code>ex04</code>] Operatory <code>*</code> i <code>@</code></a></li>
+  <li><a href="#ex05" id="toc-ex05">[<code>ex05</code>] Liczby pseudolosowe i podział zbioru danych</a></li>
+  <li><a href="#ex06" id="toc-ex06">[<code>ex06</code>] Obliczenia dla wszystkich par wierszy</a></li>
+  <li><a href="#ex07" id="toc-ex07">[<code>ex07</code>] Testy własności</a></li>
+  <li><a href="#zakres-quizu-2" id="toc-zakres-quizu-2">Zakres quizu 2</a></li>
+  </ul>
+</nav>
+<p>Tablica biblioteki NumPy i działania na całych tablicach: od tablicy i typu jej elementów, przez indeksowanie, widoki i kopie, redukcje wzdłuż osi i rozgłaszanie (<em>broadcasting</em>), po obliczenia dla wszystkich par wierszy zapisane bez pętli.</p>
+<ol type="1">
+<li><strong>Tablica i typ elementów (<code>ex01</code>).</strong> Tablica przechowuje w jednym bloku pamięci wartości jednego typu, a nie odwołania do osobnych obiektów, jak lista. Dlatego działanie na całej tablicy wykonuje jedna pętla w skompilowanym kodzie biblioteki, wielokrotnie szybciej niż pętla po elementach listy. Typ elementów istniejącej tablicy się nie zmienia, dlatego wynik, który nie mieści się w zakresie typu całkowitego, i liczba ułamkowa przypisana do tablicy całkowitej są zapisywane w typie całkowitym, bez zgłoszenia wyjątku.</li>
+<li><strong>Indeksowanie, widoki i kopie (<code>ex02</code>).</strong> Kształt, kroki i typ elementów są tylko opisem bloku pamięci, dlatego wycinek, indeks podany dla części osi i transpozycja tworzą nowy opis tego samego bloku, czyli widok; <code>reshape</code> daje widok wtedy, gdy nowy kształt da się opisać krokami, a w przeciwnym razie kopię. Tablica indeksów i maska logiczna wybierają elementy dowolnie położone, więc tworzą kopię. Od tego, czy wynik jest widokiem, zależy, czy przypisanie do niego zmienia tablicę wyjściową.</li>
+<li><strong>Funkcje uniwersalne, redukcje i rozgłaszanie (<code>ex03</code>).</strong> Funkcja uniwersalna działa na każdym elemencie osobno, a redukcja zamienia elementy wzdłuż wskazanej osi w jedną wartość i usuwa tę oś z kształtu. Wynik działania na tablicach o różnych kształtach określa rozgłaszanie; tablice o kształtach <code>(n, 1)</code> i <code>(n,)</code> dają przy tym bez zgłoszenia wyjątku tablicę <code>(n, n)</code>, dlatego zgodność kształtów sprawdza się asercją. Wyniki obliczeń zmiennoprzecinkowych porównuje się z tolerancją, a nie operatorem <code>==</code>.</li>
+<li><strong>Operatory <code>*</code> i <code>@</code> (<code>ex04</code>).</strong> Operator <code>*</code> jest funkcją uniwersalną i mnoży odpowiadające sobie elementy, a operator <code>@</code> oblicza iloczyn macierzy, w którym wymiary wewnętrzne muszą być równe. Wyrażenie <code>A @ B.T</code> oblicza więc iloczyny skalarne wszystkich par wierszy <code>A</code> i <code>B</code>.</li>
+<li><strong>Liczby pseudolosowe i podział zbioru danych (<code>ex05</code>).</strong> Klasyfikator ocenia się na przykładach, których nie użyto do jego budowy, dlatego zbiór danych dzieli się losowo na część uczącą i testową. Generator liczb pseudolosowych utworzony z ziarnem czyni podział odtwarzalnym, a indeksowanie tablicy danych i tablicy etykiet klas tą samą permutacją zachowuje przyporządkowanie przykładu i jego etykiety.</li>
+<li><strong>Obliczenia dla wszystkich par wierszy (<code>ex06</code>).</strong> Predykcja klasyfikatora <span class="math inline">k</span> najbliższych sąsiadów wymaga odległości każdego przykładu testowego od każdego uczącego, indeksów najbliższych przykładów i głosowania, czyli macierzy odległości, funkcji <code>np.argsort</code> i <code>np.bincount</code>. Macierz odległości zapisuje się bez pętli rozgłaszaniem, które tworzy tablicę trójwymiarową, albo tożsamością z iloczynem skalarnym; zapis z tożsamością jest szybszy, ale dla punktów bliskich sobie, a odległych od początku układu współrzędnych, wynik traci cyfry znaczące.</li>
+<li><strong>Testy własności (<code>ex07</code>).</strong> Wyniku zmiennoprzecinkowego zwykle nie zna się z góry z pełną dokładnością, dlatego testy sprawdzają własności, które poprawny wynik musi mieć, np. sumę każdego wiersza równą 1 albo rozłączność części podziału.</li>
+</ol>
+<p>Definicje, rysunki i objaśnienia zawiera dokument <a href="lab03-concepts.html">lab03: kluczowe pojęcia</a>; każde ćwiczenie wskazuje jego punkty, które należy przeczytać przed uruchomieniem kodu. Zastosowanie tych pojęć do danych rzeczywistych zawiera <a href="lab03-project.html">projekt lab03</a>.</p>
+<h2 id="wymagania">Wymagania</h2>
+<ul>
+<li>Python 3.12 lub nowszy z biblioteką <code>numpy</code> oraz, do <code>ex07</code>, <code>pytest</code>. W Google Colab obie są zainstalowane. Lokalnie notebook można uruchomić w edytorze obsługującym notebooki (np. VS Code, Positron, PyCharm), w środowisku z tymi bibliotekami.</li>
+<li>Notebook <code>lab03-workbook.ipynb</code> z częściami <code>[ex01]</code>–<code>[ex07]</code>, po jednej na ćwiczenie.</li>
+<li>Funkcje oznaczone <code># TODO</code> zgłaszają <code>NotImplementedError</code> do czasu uzupełnienia; pozostały kod notebooka działa od razu, a w miejscu wyniku nieuzupełnionej funkcji wypisuje <code>TODO</code>.</li>
+<li>Zadania bez ★ tworzą materiał podstawowy, który można wykonać bez zadań oznaczonych ★; te stanowią jego rozszerzenie.</li>
+<li>Przewidywanie wyniku należy zapisać przed uruchomieniem komórki. Błędne przewidywanie jest równie wartościowe jak trafne: wskazuje regułę, którą warto przeczytać ponownie.</li>
+</ul>
+<h2 id="ex01">[<code>ex01</code>] Tablica i typ elementów</h2>
+<p>Pojęcia: <a href="lab03-concepts.html#array">Tablica</a>, <a href="lab03-concepts.html#dtype">Typ elementów</a>, <a href="lab03-concepts.html#create">Tworzenie tablic</a>.</p>
+<ol type="1">
+<li><p>Zapoznaj się z kodem części <code>[ex01]</code> notebooka i uruchom go.</p></li>
+<li><p>Wyjaśnij znaczenie atrybutów <code>shape</code>, <code>ndim</code>, <code>size</code>, <code>dtype</code>, <code>itemsize</code> i <code>nbytes</code> na przykładzie tablic <code>a</code> i <code>b</code>. Jaki związek łączy <code>nbytes</code>, <code>size</code> i <code>itemsize</code>? Co zwraca <code>len(b)</code>?</p></li>
+<li><p>Wyjaśnij, dlaczego <code>lst * 2</code> i <code>arr * 2</code> oraz <code>lst + lst</code> i <code>arr + arr</code> dają różne wyniki, choć operator jest ten sam.</p></li>
+<li><p>Porównaj czas pomnożenia miliona liczb przez 2 dla listy i dla tablicy oraz pamięć zajmowaną przez obie struktury. Wyjaśnij obie różnice, odwołując się do tego, co przechowuje lista, a co tablica (lab01, <code>ex07</code>).</p>
+<div class="wskazowka">
+<p>Lista przechowuje odwołania do obiektów: 8 bajtów na odwołanie i osobny obiekt <code>float</code> o rozmiarze 24 bajtów (<code>sys.getsizeof(1.0)</code>). Tablica o typie <code>float64</code> przechowuje same wartości, po 8 bajtów, jedna za drugą.</p>
+</div></li>
+<li><p>Wyjaśnij, co tworzą funkcje <code>np.zeros</code>, <code>np.ones</code>, <code>np.full</code>, <code>np.arange</code> i <code>np.linspace</code>. Czym różni się sposób zadania punktów w <code>np.arange(0, 10, 2)</code> i <code>np.linspace(0.0, 1.0, 5)</code>? Ile elementów powinna mieć tablica <code>np.arange(1.0, 1.3, 0.1)</code> i ile ma?</p>
+<div class="pulapka">
+<p>Liczba elementów <code>np.arange(start, stop, step)</code> jest obliczana ze wzoru <span class="math inline">\lceil (\text{stop} - \text{start}) / \text{step} \rceil</span> w arytmetyce zmiennoprzecinkowej. Przy kroku niecałkowitym błąd zaokrąglenia może dodać element równy końcowi przedziału. Gdy znana jest liczba punktów, należy użyć <code>np.linspace</code>.</p>
+</div></li>
+<li><p>Przed uruchomieniem komórki o typie elementów przewidź typ wyniku każdego z wyrażeń, a potem porównaj z wydrukiem. Dlaczego <code>np.array([1, 2.5, 3])</code> ma typ <code>float64</code> i czym różnią się typy wyników <code>ints / 2</code> i <code>ints // 2</code>?</p></li>
+<li><p>Wyjaśnij każdy z trzech wyników, przy których nie jest zgłaszany wyjątek: <code>pixels + pixels</code> daje <code>[144 200]</code>, po przypisaniu <code>counts[0] = 1.7</code> tablica <code>counts</code> ma wartość <code>[1 2 3]</code>, a <code>big + np.float32(1) == big</code> ma wartość <code>True</code>. Dlaczego <code>pixels.astype(np.float64) + pixels</code> daje <code>[400. 200.]</code>? Co pokazuje ostatni wiersz wydruku o liczbie 0,1 zapisanej w typach <code>float32</code> i <code>float64</code>?</p></li>
+<li><p>★ Ile bajtów zajmuje tablica miliona liczb w typach <code>float64</code>, <code>float32</code> i <code>uint8</code>? Dla jakich danych zmiana typu na <code>uint8</code> nie traci informacji?</p></li>
+</ol>
+<h2 id="ex02">[<code>ex02</code>] Indeksowanie, widoki i kopie</h2>
+<p>Pojęcia: <a href="lab03-concepts.html#indexing">Cztery sposoby indeksowania</a>, <a href="lab03-concepts.html#view">Widok i kopia</a>, <a href="lab03-concepts.html#strides">Kroki i zmiana kształtu</a>, <a href="lab03-concepts.html#newaxis">Dodawanie osi</a>, <a href="lab03-concepts.html#digits">Zbiór danych jako tablica dwuwymiarowa</a>.</p>
+<ol type="1">
+<li><p>Zapoznaj się z kodem części <code>[ex02]</code> notebooka i uruchom go.</p></li>
+<li><p>Przed uruchomieniem przewidź kształt wyników <code>a[1]</code>, <code>a[1:2]</code>, <code>a[:, 2]</code> i <code>a[:, 2:3]</code>. Sformułuj regułę: co dzieje się z osią, gdy w jej miejscu stoi indeks (liczba całkowita), a co, gdy stoi wycinek?</p></li>
+<li><p>Wyjaśnij różnicę między <code>a[[0, 2]]</code> a <code>a[[0, 2], [3, 1]]</code> oraz to, dlaczego <code>a[mask]</code> jest tablicą jednowymiarową niezależnie od kształtu <code>a</code>.</p></li>
+<li><p>Po przypisaniach <code>row[0] = 100</code> i <code>picked[0, 1] = -1</code> tylko pierwsze z nich jest widoczne w tablicy <code>a</code>. Wyjaśnij dlaczego i odczytaj to samo z wyników <code>np.shares_memory</code>.</p>
+<div class="wskazowka">
+<p>Wycinek i indeks podany dla części osi dają widok: nowy obiekt tablicy, który korzysta z tego samego bloku pamięci. Tablica indeksów i maska logiczna dają kopię. W razie wątpliwości rozstrzyga <code>np.shares_memory(a, b)</code>.</p>
+</div></li>
+<li><p>Wyjaśnij, dlaczego instrukcja <code>b[b &gt; 8] = 0</code> zmienia tablicę <code>b</code>, a instrukcja <code>b[[0, 2]][0, 0] = 99</code> jej nie zmienia, choć obie używają indeksowania, które przy odczycie daje kopię.</p></li>
+<li><p>★ Wyjaśnij, co oznaczają kroki <code>(32, 8)</code> tablicy <code>m</code> i <code>(8, 32)</code> jej transpozycji <code>t</code> oraz dlaczego <code>c.reshape(3, 4)</code> i transpozycja nie kopiują danych. Dlaczego <code>t.reshape(-1)</code> jest kopią?</p></li>
+<li><p>Porównaj kształty <code>(3,)</code>, <code>(3, 1)</code> i <code>(1, 3)</code>. Jak z tablicy jednowymiarowej <code>v</code> powstaje tablica o jednej kolumnie, <code>(3, 1)</code>, a jak tablica o jednym wierszu, <code>(1, 3)</code>? Co robi wartość <code>None</code> podana w indeksie? Co oznacza <code>-1</code> w <code>c.reshape(2, -1)</code> i w <code>v.reshape(-1, 1)</code>? Zapis <code>v[:, None]</code> będzie potrzebny w <code>ex03</code> i <code>ex06</code>.</p></li>
+<li><p>Każdy wiersz tablicy <code>data</code> jest obrazem 2 × 2 zapisanym jako cztery liczby. Wyjaśnij, dlaczego po wykonaniu <code>image[:] = 0</code> wiersz <code>data[0]</code> zawiera same zera, choć kod nie zawiera przypisania do <code>data</code>. Co wypisałby program, gdyby zamiast <code>image[:] = 0</code> użyto <code>image = 0</code> (lab01, <code>ex04</code>)?</p></li>
+<li><p>Ile wierszy ma <code>data[labels == 0]</code> i co oznacza liczba <code>(labels == 0).sum()</code>? Wyjaśnij kształty tablic <code>images</code> i <code>left</code> oraz to, dlaczego <code>left</code> współdzieli pamięć z <code>data</code>, a <code>zeros</code> nie.</p></li>
+<li><p>★ Wybierz jednym wyrażeniem co drugi wiersz i co drugą kolumnę tablicy <code>a</code>. Sprawdź kształt i kroki wyniku oraz to, czy jest widokiem tablicy <code>a</code>.</p></li>
+</ol>
+<h2 id="ex03">[<code>ex03</code>] Funkcje uniwersalne, redukcje i rozgłaszanie</h2>
+<p>Pojęcia: <a href="lab03-concepts.html#ufunc">Funkcja uniwersalna</a>, <a href="lab03-concepts.html#axis">Redukcja wzdłuż osi</a>, <a href="lab03-concepts.html#broadcast">Rozgłaszanie</a>, <a href="lab03-concepts.html#pitfall">Rozgłaszanie kształtów <code>(n, 1)</code> i <code>(n,)</code></a>, <a href="lab03-concepts.html#isclose">Porównywanie tablic liczb zmiennoprzecinkowych</a>.</p>
+<ol type="1">
+<li><p>Zapoznaj się z kodem części <code>[ex03]</code> notebooka i uruchom go.</p></li>
+<li><p>Wyjaśnij, co łączy <code>np.add(x, 1.0)</code> i <code>x + 1.0</code> oraz czym <code>np.maximum(x, 2.0)</code> różni się od <code>np.max(x)</code>.</p></li>
+<li><p>Wyjaśnij oba wyjątki zgłoszone przez funkcje <code>sigmoid_scalar</code> i <code>relu_scalar</code> wywołane z tablicą. Dlaczego funkcje <code>sigmoid</code> i <code>relu</code> działają zarówno dla liczby, jak i dla tablicy? Porównaj to z funkcjami <code>sin</code> i <code>exp</code> z lab02 (<code>ex04</code>), które przyjmowały <code>float</code> i <code>Dual</code>.</p></li>
+<li><p>Przed uruchomieniem komórki z redukcjami przewidź kształt i wartości <code>a.sum(axis=0)</code> i <code>a.sum(axis=1)</code>. Sformułuj regułę wiążącą parametr <code>axis</code> z kształtem wyniku. Co zmienia <code>keepdims=True</code>? Dlaczego <code>(a &gt; 5).mean()</code> jest udziałem elementów większych od 5?</p>
+<div class="wskazowka">
+<p>Oś podana w <code>axis</code> znika z kształtu: dla tablicy <code>(3, 4)</code> redukcja z <code>axis=0</code> daje kształt <code>(4,)</code>, czyli jedną wartość na kolumnę, a z <code>axis=1</code> kształt <code>(3,)</code>, czyli jedną wartość na wiersz.</p>
+</div></li>
+<li><p>Sformułuj reguły rozgłaszania na podstawie wyników <code>a + row</code>, <code>a + col</code> i <code>row + col</code>. Dla każdej z pięciu par kształtów w pętli przewidź kształt wyniku albo wyjątek, a potem porównaj z wydrukiem. Dlaczego <code>(3, 4) + (4,)</code> jest poprawne, a <code>(3, 4) + (3,)</code> nie?</p>
+<div class="wskazowka">
+<p>Kształty zapisuje się jeden pod drugim, wyrównane do prawej. Na każdej pozycji, czyli dla każdej osi, wymiary muszą być równe albo jeden z nich musi wynosić 1 (taki wymiar jest powielany); brakujące wymiary z lewej strony traktuje się jak 1.</p>
+</div></li>
+<li><p>Wyjaśnij, dlaczego <code>y_pred - y_true</code> ma kształt <code>(4, 4)</code> i dlaczego średnia kwadratów różnic wynosi <code>2.5</code>, choć każda predykcja jest równa wartości oczekiwanej. Jak naprawić to obliczenie i jak wykryć taki błąd w większym programie?</p></li>
+<li><p>Wyjaśnij wyniki porównań <code>w.sum() == 0.6</code> i <code>w + 0.2 == np.array([0.3, 0.4, 0.5])</code> oraz to, co zamiast operatora <code>==</code> sprawdzają <code>np.isclose</code> i <code>np.allclose</code> (lab01, <code>ex03</code>). Dlaczego <code>np.isclose(1e-10, 0.0)</code> ma wartość <code>True</code>?</p></li>
+<li><p>Wiersz tablicy <code>table</code> opisuje jedną osobę. Wyjaśnij kształty w wyrażeniach <code>table - table.mean(axis=0)</code> i <code>((table - table[0]) ** 2).sum(axis=1)</code>. Co oznaczają liczby <code>[0. 1000. 200. 800.]</code> i wynik <code>np.argsort</code>?</p></li>
+<li><p>Uzupełnij funkcję <code>standardize</code>, która od każdej kolumny odejmuje jej średnią i dzieli wynik przez odchylenie standardowe kolumny (standaryzacja cech, <em>standardization</em>). Trzecia kolumna tablicy <code>table</code> jest stała. Co dałaby w niej wersja bez zabezpieczenia i dlaczego? Oczekiwany wydruk po tablicy <code>Z</code>: <code>[0. 0. 0.] [1. 1. 0.] 0</code>.</p>
+<div class="wskazowka">
+<p><code>X - mean</code> to rozgłaszanie <code>(n, d) - (d,)</code>. Dzielnik, w którym zera zastąpiono jedynkami, daje <code>np.where(std &gt; 0, std, 1.0)</code>.</p>
+</div></li>
+<li><p>Uzupełnij funkcję <code>row_shares</code>, która dzieli każdy wiersz przez jego sumę. Dlaczego <code>X / X.sum(axis=1)</code> zgłasza dla tablicy <code>(3, 2)</code> wyjątek, a dla tablicy <code>(3, 3)</code> zwraca wynik bez wyjątku, lecz błędny?</p></li>
+</ol>
+<h2 id="ex04">[<code>ex04</code>] Operatory <code>*</code> i <code>@</code></h2>
+<p>Pojęcia: <a href="lab03-concepts.html#matmul">Operatory <code>*</code> i <code>@</code></a>.</p>
+<ol type="1">
+<li><p>Zapoznaj się z kodem części <code>[ex04]</code> notebooka i uruchom go.</p></li>
+<li><p>Wyjaśnij różnicę między <code>P * Q</code> a <code>P @ Q</code> oraz między <code>P @ Q</code> a <code>Q @ P</code>.</p></li>
+<li><p>Dla każdej z pięciu par kształtów przewidź kształt wyniku <code>@</code> albo wyjątek. Jaką regułę muszą spełniać kształty w iloczynie macierzy? Co jest wynikiem <code>@</code> dla dwóch tablic jednowymiarowych?</p></li>
+<li><p>Wyjaśnij, dlaczego <code>A @ B.T</code> ma kształt <code>(3, 2)</code> i co oznacza element <code>G[2, 0]</code>. Wskaż w funkcji <code>dot_products_loop</code> działania, które zastępuje jedno wyrażenie <code>A @ B.T</code>.</p></li>
+<li><p>★ Dlaczego <code>np.diag(A @ A.T)</code> i <code>(A ** 2).sum(axis=1)</code> dają ten sam wynik? Które z tych wyrażeń jest tańsze dla tablicy o 1000 wierszy i dlaczego?</p></li>
+</ol>
+<h2 id="ex05">[<code>ex05</code>] Liczby pseudolosowe i podział zbioru danych</h2>
+<p>Pojęcia: <a href="lab03-concepts.html#rng">Generator liczb pseudolosowych i ziarno</a>, <a href="lab03-concepts.html#split">Losowy podział zbioru danych</a>.</p>
+<ol type="1">
+<li><p>Zapoznaj się z kodem części <code>[ex05]</code> notebooka i uruchom go.</p></li>
+<li><p>Wyjaśnij, co zwracają metody <code>random</code>, <code>normal</code>, <code>integers</code> i <code>permutation</code> generatora liczb pseudolosowych utworzonego przez <code>np.random.default_rng(0)</code>: z jakiego rozkładu lub zakresu pochodzą liczby i jaki kształt ma wynik?</p></li>
+<li><p>Wyjaśnij, dlaczego <code>rng_a.random(3)</code> i <code>rng_b.random(3)</code> dają te same liczby, a drugie wywołanie <code>rng_a.random(3)</code> inne. Dlaczego funkcja, która losuje, powinna otrzymywać generator liczb pseudolosowych jako argument, zamiast korzystać ze wspólnego, globalnego?</p>
+<div class="pulapka">
+<p>Generator liczb pseudolosowych ma stan, który zmienia każde losowanie. W notebooku ponowne uruchomienie komórki, która korzysta z generatora utworzonego wcześniej, daje inne liczby niż za pierwszym razem; wynik zależy wtedy od historii uruchomień (lab01, <code>ex02</code>). Odtwarzalny wynik daje generator utworzony z ziarnem w tej samej komórce, w której jest używany.</p>
+</div></li>
+<li><p>Wyjaśnij działanie funkcji <code>random_split</code> wiersz po wierszu. Etykietą klasy wiersza <code>i</code> tablicy <code>X</code> jest liczba <code>i</code>: odczytaj z wydruku, które wiersze należą do zbioru testowego. Dlaczego <code>X</code> i <code>y</code> są indeksowane tą samą tablicą indeksów? Wskaż wyrażenia, które sprawdzają, że zbiór uczący i zbiór testowy są rozłączne i razem dają cały zbiór.</p></li>
+<li><p>★ Średnia i odchylenie standardowe próby 100 000 liczb z rozkładu normalnego o średniej 5 i odchyleniu standardowym 2 wynoszą <code>4.9908...</code> i <code>1.9930...</code>. Dlaczego nie są równe dokładnie 5 i 2? Jak zmieni się wynik po zmianie ziarna, a jak po zwiększeniu próby?</p></li>
+<li><p>Uzupełnij funkcję <code>random_split_fraction</code>, która zamiast liczby <code>n_test</code> przyjmuje ułamek <code>test_fraction</code>. Oczekiwany wydruk dla <code>test_fraction=0.2</code>: <code>[(8, 2), (8,), (2, 2), (2,)]</code>.</p></li>
+</ol>
+<h2 id="ex06">[<code>ex06</code>] Obliczenia dla wszystkich par wierszy</h2>
+<p>Pojęcia: <a href="lab03-concepts.html#argsort">Sortowanie i zliczanie</a>, <a href="lab03-concepts.html#distmatrix">Macierz odległości</a>, <a href="lab03-concepts.html#identity">Kwadrat odległości wyrażony przez iloczyny skalarne i utrata cyfr znaczących</a>, <a href="lab03-concepts.html#knn">Klasyfikator <span class="math inline">k</span> najbliższych sąsiadów</a>.</p>
+<ol type="1">
+<li><p>Zapoznaj się z kodem części <code>[ex06]</code> notebooka i uruchom go.</p></li>
+<li><p>Wyjaśnij, co zwraca <code>np.argsort(d)</code> i dlaczego <code>labels[order]</code> porządkuje etykiety klas według wartości <code>d</code>. Co oznaczają trzy wyniki wypisane w drugim wierszu wydruku i jaki wynik dałoby <code>np.bincount(...).argmax()</code> przy remisie?</p></li>
+<li><p>Sześć punktów <code>B</code> ma etykiety klas <code>y_B</code>, a trzy punkty <code>A</code> należy sklasyfikować. Naszkicuj punkty na płaszczyźnie i sprawdź w pamięci pierwszy wiersz macierzy <code>D2</code>. Jakie kształty mają <code>B - A[i]</code> i suma wzdłuż osi 1?</p></li>
+<li><p>Jakie kształty mają <code>A[:, None, :]</code>, <code>B[None, :, :]</code>, ich różnica i wynik sumowania wzdłuż ostatniej osi? Co zawiera element <code>diff[i, j]</code>?</p></li>
+<li><p>Wyprowadź z własności iloczynu skalarnego tożsamość</p>
+<p><span class="math display">\lVert a - b\rVert^2 = \lVert a\rVert^2 + \lVert b\rVert^2 - 2\,a \cdot b</span></p>
+<p>i wskaż w kodzie wyrażenie odpowiadające każdemu z jej trzech składników. Dlaczego <code>sq_a[:, None] + sq_b[None, :]</code> ma kształt <code>(3, 6)</code>?</p></li>
+<li><p>Wyjaśnij trzy kroki, które prowadzą od macierzy <code>D2</code> do listy <code>[0, 1, 0]</code>: co zawierają tablice <code>nearest</code> i <code>votes</code> i jakie mają kształty? Jak zmieni się wynik dla <span class="math inline">k = 1</span>?</p></li>
+<li><p>Dla punktów <code>far</code>, bliskich sobie, a odległych od początku układu współrzędnych, tożsamość daje ujemne kwadraty odległości. Wyjaśnij, skąd się biorą (lab02, <code>ex02</code>, punkt 9), porównując największy błąd z odstępem między sąsiednimi liczbami <code>float64</code> rzędu <span class="math inline">3 \cdot 10^8</span>. Co zmienia <code>np.maximum(fast, 0.0)</code>, a czego nie zmienia?</p>
+<div class="pulapka">
+<p>We wzorze odejmuje się liczby rzędu <span class="math inline">10^8</span>, a wynik jest rzędu jedności, więc traci cyfry znaczące; mały ujemny wynik staje się po <code>np.sqrt</code> wartością <code>nan</code>, a ta przechodzi do każdego dalszego obliczenia. Zabezpieczenie <code>np.maximum(D2, 0.0)</code> usuwa wartości ujemne, ale nie przywraca utraconych cyfr.</p>
+</div></li>
+<li><p>★ Przesuń punkty <code>far</code> tak, by ich średnia była zerem (<code>far - far.mean(axis=0)</code>), i powtórz obliczenie. Dlaczego odległości się nie zmieniają, a błąd maleje?</p></li>
+</ol>
+<h2 id="ex07">[<code>ex07</code>] Testy własności</h2>
+<ol type="1">
+<li><p>Uruchom ostatnią komórkę notebooka: funkcja <code>run_tests</code> wywołuje każdy test i wypisuje <code>PASS</code> albo <code>FAIL</code>. Ile testów przechodzi przed uzupełnieniem funkcji z <code>ex03</code> i <code>ex05</code>, a ile po nim?</p></li>
+<li><p>Dla każdego testu nazwij własność, którą sprawdza. Które testy nie wymagają znajomości żadnej wartości wyniku?</p></li>
+<li><p>Wyjaśnij, dlaczego testy używają <code>np.testing.assert_allclose</code> zamiast operatora <code>==</code> i dlaczego porównanie średnich z zerem ma parametr <code>atol</code>.</p>
+<div class="pulapka">
+<p><code>np.testing.assert_allclose(actual, desired)</code> stosuje domyślnie tylko tolerancję względną <span class="math inline">10^{-7}</span> wobec wartości oczekiwanej; gdy wartością oczekiwaną jest zero, tolerancja wynosi zero i test wymaga dokładnej równości. Porównanie z zerem wymaga jawnego <code>atol</code> (lab02, <code>ex07</code>, punkt 5).</p>
+</div></li>
+<li><p>★ Dopisz test, który wykrywa błędną wersję <code>row_shares</code> bez <code>keepdims=True</code> dla tablicy kwadratowej (<code>ex03</code>, punkt 10).</p></li>
+</ol>
+<h2 id="zakres-quizu-2">Zakres quizu 2</h2>
+<p>Quiz 2 obejmuje spotkania 3 i 4. W części dotyczącej ćwiczeń lab03 sprawdza, czy uczestnik potrafi:</p>
+<ol type="1">
+<li>przewidzieć typ elementów wyniku działania, wynik, który nie mieści się w zakresie typu elementów, oraz skutek przypisania do tablicy wartości innego typu (<code>ex01</code>, punkty 3, 6, 7);</li>
+<li>przewidzieć kształt wyniku indeksowania: indeksem, wycinkiem, tablicą indeksów i maską logiczną (<code>ex02</code>, punkty 2, 3);</li>
+<li>rozstrzygnąć, czy wynik jest widokiem, czy kopią, i przewidzieć zawartość tablicy po przypisaniu (<code>ex02</code>, punkty 4, 5, 8, 9);</li>
+<li>przewidzieć kształt i znaczenie wyniku redukcji wzdłuż osi (<code>ex03</code>, punkty 4, 8);</li>
+<li>zastosować reguły rozgłaszania, czyli podać kształt wyniku albo wskazać wyjątek, oraz rozpoznać i wykryć błąd działania na tablicach <code>(n, 1)</code> i <code>(n,)</code> (<code>ex03</code>, punkty 5, 6, 9, 10);</li>
+<li>odróżnić operator <code>*</code> od operatora <code>@</code>, przewidzieć kształt iloczynu macierzy i odczytać <code>A @ B.T</code> jako iloczyny skalarne wszystkich par wierszy (<code>ex04</code>, punkty 2–4);</li>
+<li>porównać wyniki zmiennoprzecinkowe z tolerancją i wyjaśnić, skąd biorą się ujemne kwadraty odległości obliczone z tożsamości (<code>ex03</code>, punkt 7; <code>ex06</code>, punkt 7);</li>
+<li>odtwarzalnie podzielić zbiór danych na część uczącą i testową, z zachowaniem przyporządkowania przykładu i etykiety klasy (<code>ex05</code>, punkty 3, 4);</li>
+<li>wskazać kształty tablic pośrednich w obu zapisach macierzy odległości bez pętli oraz kroki, które prowadzą od macierzy odległości do przewidzianej etykiety klasy (<code>ex06</code>, punkty 2–6).</li>
+</ol>
+<p>Zadania oznaczone ★ nie należą do zakresu quizu.</p>
+<footer class="site-footer">Stan na 22 listopada 2026</footer>
+
+<script>
+// Copy button in every code block.
+const copyIcon = '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/></svg>';
+const doneIcon = '<svg width="16" height="16" viewBox="0 0 16 16" fill="#3a78b1"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg>';
+document.querySelectorAll("div.sourceCode").forEach((block) => {
+  const button = document.createElement("button");
+  button.className = "copy-button";
+  button.title = "Kopiuj";
+  button.setAttribute("aria-label", "Kopiuj");
+  button.innerHTML = copyIcon;
+  button.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(block.querySelector("code").innerText);
+    button.innerHTML = doneIcon;
+    setTimeout(() => { button.innerHTML = copyIcon; }, 1500);
+  });
+  block.appendChild(button);
+});
+
+// Highlights the current section in the side panel.
+const tocLinks = [...document.querySelectorAll("#TOC a")];
+const markCurrent = () => {
+  // getElementById, not querySelector: heading ids may contain dots.
+  const passed = tocLinks.filter((a) => {
+    const h = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));
+    return h && h.getBoundingClientRect().top < 120;
+  });
+  const atEnd = innerHeight + scrollY >= document.body.scrollHeight - 2;
+  const current = atEnd ? tocLinks.at(-1) : passed.at(-1) ?? tocLinks[0];
+  tocLinks.forEach((a) => a.classList.toggle("active", a === current));
+};
+if (tocLinks.length) {
+  addEventListener("scroll", markCurrent, { passive: true });
+  markCurrent();
+}
+</script>
+
+
+
+
+</body></html>

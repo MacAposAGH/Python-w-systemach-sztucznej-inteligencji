@@ -4,6 +4,7 @@
     <content url="file://$MODULE_DIR$/pysi-lab02/lab02/src">
       <excludeFolder url="file://$MODULE_DIR$/pysi-lab02/lab02/src/.venv" />
     </content>
+    <orderEntry type="jdk" jdkName="~/Documents/PythonProjects/AGH/Python w systemach sztucznej inteligencji/pysi-lab02/lab02/src/.venv" jdkType="Python SDK" />
     <orderEntry type="sourceFolder" forTests="false" />
   </component>
 </module>
